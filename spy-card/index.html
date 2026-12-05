@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#141415">
 <title>Spy — your card</title>
 <meta name="apple-itunes-app" content="app-id=1436433223">
 <!--
@@ -12,80 +13,214 @@
   свою роль здесь.
 
   Роль — во фрагменте ссылки (#…): браузер не отправляет фрагмент на сервер, страница ничего не хранит
-  и никуда не ходит. Фрагмент — base64url от JSON, тексты карты приложение кладёт уже на языке партии:
+  и никуда не ходит (шрифты системные, иконка — соседний файл). Фрагмент — base64url от JSON, тексты
+  карты приложение кладёт уже на языке партии:
     v — версия (1), n — имя игрока, l — строка над главной («Локация», «Ты»), m — главная строка
     (место и роль / «шпион» / слово), e — пояснение внизу карты, s — 1 у шпиона, w — 1 в «Похожем слове»,
-    t — подпись на рубашке («Нажми, чтобы увидеть роль»), g — код языка.
+    t — подпись на рубашке («Нажми, чтобы увидеть роль»), g — язык (formattingLocale: ru_RU, zh_Hans…).
+  s и w страница не показывает: карта шпиона выглядит так же, как у всех, иначе её выдал бы цвет.
   Путь вне spy/*: spy/* забран универсальной ссылкой приложения (apple-app-site-association), и у гостя
   с установленной игрой ссылка открыла бы приложение вместо карты.
   «Скачать» — магазин своей платформы, метки: App Store кампания ct=spy_guest, Play utm_source=guest_card.
+
+  Вид — как экран карт приложения («Глубина», Spy/Managers/Depth.swift): графит #141415, колода со сдвигом,
+  рубашка с именем капителью (Copperplate), открытая карта со светлой рамкой, клавиши с нижней гранью.
+  Переделка 05.12.2026 по слову автора «чуть прикольнее и чуть больше похоже на приложение».
 -->
 <style>
-  :root { color-scheme: dark; --bg: #141415; --face: #2a2a2c; --ink: #f0edf0; --soft: #9f9da2;
-          --key: #e95353; --accent: #af1b1b; --line: #3c3c43; }
+  :root {
+    color-scheme: dark;
+    --bg: #141415; --surface: #1c1c1d; --line: #2b2b2c; --rim: #313132; --edge: #070708;
+    --back-top: #29292a; --back-bot: #202021; --face-top: #2e2e2f; --face-bot: #1f1f20; --face-line: #49484a;
+    --key-top: #303031; --key-bot: #262526; --key-edge: #0b0b0c;
+    --ink: #f0edf0; --soft: #9f9da2; --faint: #69686e;
+    --red: #af1b1b; --red-top: #c92d2d; --red-edge: #6b1010; --stamp: #d23c3c;
+    --caps: Copperplate, "Copperplate Gothic Light", "Copperplate Gothic", Georgia, "Times New Roman", serif;
+    --text: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    --dx: 1;
+  }
+  [dir="rtl"] { --dx: -1; }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--ink); }
-  body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
-         font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-         padding: env(safe-area-inset-top, 0) max(16px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0) max(16px, env(safe-area-inset-left, 0px)); }
-  .stripe { height: 6px; background: var(--accent); margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))); }
-  main { width: 100%; max-width: 26rem; margin: 0 auto; padding: 1.6rem 0 1.2rem; flex: 1; display: flex; flex-direction: column; gap: 1rem; }
-  .card { position: relative; flex: 1; min-height: 22rem; border-radius: 22px; border: 0; width: 100%;
-          background: linear-gradient(#222224, #1c1c1e); color: inherit; font: inherit; cursor: pointer;
-          display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .9rem;
-          padding: 2rem 1.4rem; text-align: center; box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 18px 40px rgba(0,0,0,.45); }
-  .card.open { background: linear-gradient(var(--face), #232325); cursor: default; }
-  .name { font: 700 clamp(2rem, 9vw, 2.8rem)/1.1 Georgia, "Times New Roman", serif; color: var(--key); overflow-wrap: anywhere; }
-  .tap { color: var(--soft); font-size: .95rem; }
-  .lead { color: var(--soft); font-size: 1rem; letter-spacing: .02em; }
-  .main { font: 700 clamp(1.7rem, 8vw, 2.4rem)/1.15 Georgia, "Times New Roman", serif; color: var(--key); white-space: pre-line; overflow-wrap: anywhere; }
-  .expl { color: var(--soft); font-size: .92rem; max-width: 22rem; border-top: 1px solid var(--line); padding-top: .9rem; white-space: pre-line; }
-  .hide { height: 48px; border-radius: 14px; border: 1.5px solid var(--line); background: transparent; color: var(--ink);
-          font: inherit; font-weight: 600; cursor: pointer; }
+  body {
+    min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
+    font: 17px/1.45 var(--text); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+    padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .wrap { width: 100%; max-width: 26rem; margin: 0 auto; flex: 1; display: flex; flex-direction: column; }
+
+  /* Шапка — как навигация приложения: иконка, имя, подпись, тонкая линия снизу. */
+  .bar { display: flex; align-items: center; gap: .65rem; padding: .85rem 0 .8rem; border-bottom: 1px solid var(--line); }
+  .bar img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 2px 0 var(--edge); flex: none; }
+  .brand { font: 700 1.25rem/1 var(--caps); font-variant-caps: small-caps; letter-spacing: .06em; }
+  .label { margin-inline-start: auto; color: var(--soft); font: .82rem/1.2 var(--caps); font-variant-caps: small-caps; letter-spacing: .08em; text-align: end; }
+
+  main { flex: 1; display: flex; flex-direction: column; gap: 1rem; padding: 1.1rem 0 1rem; }
+
+  /* Колода: под картой три карты со сдвигом вправо-вниз (в RTL — влево-вниз), как на раздаче. */
+  .deck { position: relative; flex: 1; min-height: 24rem; max-height: 36rem; }
+  .under, .card { position: absolute; top: 0; bottom: 14px; inset-inline-start: 0; inset-inline-end: 14px; border-radius: 20px; }
+  .under { background: linear-gradient(#232324, #1b1b1c); box-shadow: 0 3px 0 var(--edge); }
+  .u1 { transform: translate(calc(var(--dx) * 4.5px), 4.5px); }
+  .u2 { transform: translate(calc(var(--dx) * 9px), 9px); opacity: .85; }
+  .u3 { transform: translate(calc(var(--dx) * 13.5px), 13.5px); opacity: .7; }
+
+  .card { border: 0; padding: 0; margin: 0; background: none; color: inherit; font: inherit; cursor: pointer;
+          perspective: 1400px; text-align: center; animation: deal .55s cubic-bezier(.2,.8,.2,1) both; }
+  .card:disabled { cursor: default; }
+  .inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.3,.7,.2,1); }
+  .card.open .inner { transform: rotateY(calc(var(--dx) * 180deg)); }
+  .side { position: absolute; inset: 0; border-radius: 20px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+          display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .8rem; padding: 2rem 1.4rem;
+          box-shadow: 0 4px 0 var(--edge), 0 22px 44px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.06); overflow: hidden; }
+
+  /* Рубашка: штриховка, внутренняя рамка, фигура шпиона, имя капителью, печать в углу. */
+  .back { background:
+            repeating-linear-gradient(45deg, rgba(255,255,255,.022) 0 1.5px, transparent 1.5px 9px),
+            radial-gradient(120% 70% at 50% 42%, rgba(175,27,27,.13), transparent 60%),
+            linear-gradient(var(--back-top), var(--back-bot)); }
+  .back::before { content: ""; position: absolute; inset: 12px; border-radius: 13px; border: 1px solid rgba(255,255,255,.06); pointer-events: none; }
+  .emblem { width: 78px; height: 78px; filter: drop-shadow(0 3px 0 rgba(0,0,0,.55)); }
+  .name { font: 700 clamp(2rem, 9.5vw, 2.7rem)/1.1 var(--caps); font-variant-caps: small-caps; letter-spacing: .05em;
+          color: #d9d6da; max-width: 100%; }
+  .tap { color: var(--soft); font: .95rem/1.35 var(--caps); font-variant-caps: small-caps; letter-spacing: .05em; max-width: 18rem; }
+  .tap::before { content: ""; display: block; width: 8px; height: 8px; margin: 0 auto .7rem; border-radius: 50%;
+                 background: var(--red-top); box-shadow: 0 0 0 0 rgba(201,45,45,.55); animation: ping 2.2s ease-out infinite; }
+  .card:disabled .tap::before { display: none; }
+  .stamp { position: absolute; top: 1.6rem; inset-inline-end: 1.3rem; transform: rotate(calc(var(--dx) * 9deg));
+           padding: .28rem .6rem .22rem; border: 2px solid var(--stamp); border-radius: 7px; color: var(--stamp);
+           font: 700 .78rem/1 var(--caps); font-variant-caps: small-caps; letter-spacing: .14em; opacity: .82;
+           box-shadow: inset 0 0 0 1px rgba(210,60,60,.25); white-space: nowrap; }
+
+  /* Лицо — как открытая карта приложения: светлая рамка, строка над главной, главное капителью, пояснение внизу. */
+  .face { transform: rotateY(180deg); justify-content: space-between; gap: 1rem; padding: 1.6rem 1.3rem 1.5rem;
+          background: linear-gradient(var(--face-top), var(--face-bot)); border: 3px solid var(--ink); }
+  .face .mark { width: 40px; height: 40px; opacity: .55; flex: none; }
+  .mid { display: flex; flex-direction: column; align-items: center; gap: .45rem; flex: 1; justify-content: center; width: 100%; }
+  .lead { color: var(--soft); font: .95rem/1.2 var(--caps); font-variant-caps: small-caps; letter-spacing: .08em; }
+  .main { font: 700 clamp(1.75rem, 8.4vw, 2.5rem)/1.15 var(--caps); font-variant-caps: small-caps; letter-spacing: .03em;
+          white-space: pre-line; max-width: 100%; }
+  .expl { color: #cfccd1; font-size: .9rem; line-height: 1.4; max-width: 22rem; border-top: 1px solid var(--face-line);
+          padding-top: .85rem; white-space: pre-line; }
+
+  /* Клавиши «Глубины»: верх светлее низа, нижняя грань, при нажатии опускается. */
+  .key { height: 50px; border-radius: 12px; border: 0; width: 100%; color: var(--ink); cursor: pointer;
+         font: 600 1rem/1 var(--text); letter-spacing: .01em;
+         background: linear-gradient(var(--key-top), var(--key-bot));
+         box-shadow: 0 3px 0 var(--key-edge), inset 0 1px 0 rgba(255,255,255,.09);
+         transition: transform .08s, box-shadow .08s; display: flex; align-items: center; justify-content: center; text-decoration: none; }
+  .key:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--key-edge), inset 0 1px 0 rgba(255,255,255,.09); }
+  .key.primary { background: linear-gradient(var(--red-top), var(--red)); box-shadow: 0 3px 0 var(--red-edge), inset 0 1px 0 rgba(255,255,255,.14);
+                 font-weight: 700; font-size: 1.05rem; }
+  .key.primary:active { box-shadow: 0 1px 0 var(--red-edge), inset 0 1px 0 rgba(255,255,255,.14); }
   .secret { color: var(--soft); font-size: .85rem; text-align: center; margin: 0; }
-  .get { display: flex; flex-direction: column; gap: .35rem; padding: 1rem; border-radius: 16px; background: #1c1c1e; border: 1px solid #2c2c2f; }
-  .get p { margin: 0; color: var(--soft); font-size: .9rem; text-align: center; }
-  .btn { height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; text-decoration: none;
-         font-weight: 700; font-size: 1.05rem; background: var(--accent); color: var(--ink); }
-  .btn.alt { background: transparent; border: 1.5px solid var(--accent); }
-  .row { display: flex; gap: .5rem; } .row .btn { flex: 1; font-size: .95rem; }
+
+  .get { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .8rem .85rem; padding: 1rem;
+         border-radius: 16px; background: var(--surface); box-shadow: 0 3px 0 var(--edge), inset 0 1px 0 rgba(255,255,255,.05); }
+  .get img { width: 48px; height: 48px; border-radius: 12px; }
+  .get .txt { min-width: 0; }
+  .get b { display: block; font: 700 1.1rem/1.15 var(--caps); font-variant-caps: small-caps; letter-spacing: .05em; }
+  .get p { margin: .15rem 0 0; color: var(--soft); font-size: .88rem; line-height: 1.3; }
+  .stores { grid-column: 1 / -1; display: flex; gap: .55rem; }
+  .stores .key { flex: 1; }
+
   [hidden] { display: none !important; }
-  a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  @keyframes deal { from { opacity: 0; transform: translateY(26px) rotate(calc(var(--dx) * -2.5deg)); } to { opacity: 1; transform: none; } }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(201,45,45,.55); } 70%, 100% { box-shadow: 0 0 0 12px rgba(201,45,45,0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .card { animation: none; } .inner { transition: none; } .tap::before { animation: none; }
+  }
+  @media (max-height: 640px) { .deck { min-height: 20rem; } .emblem { width: 60px; height: 60px; } }
 </style>
 </head>
 <body>
-<div class="stripe"></div>
-<main>
-  <button class="card" id="card" type="button" aria-live="polite">
-    <span class="name" id="name"></span>
-    <span class="tap" id="tap"></span>
-    <span class="lead" id="lead" hidden></span>
-    <span class="main" id="main" hidden></span>
-    <span class="expl" id="expl" hidden></span>
-  </button>
-  <button class="hide" id="hide" type="button" hidden></button>
-  <p class="secret" id="secret"></p>
-  <div class="get">
-    <p id="getNote"></p>
-    <div class="row" id="stores">
-      <a class="btn" id="appstore" href="https://apps.apple.com/app/id1436433223?pt=118685303&amp;ct=spy_guest&amp;mt=8">App Store</a>
-      <a class="btn alt" id="play" href="https://play.google.com/store/apps/details?id=com.matkavt.spy&amp;referrer=utm_source%3Dguest_card">Google Play</a>
+<!-- Фигура шпиона — как на иконке приложения: шляпа, лицо с очками, плащ с воротником. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="spy" viewBox="0 0 64 64">
+    <path fill="#c92d2d" d="M21 7.5h22a2 2 0 0 1 2 1.7l2 13.3H17l2-13.3a2 2 0 0 1 2-1.7z"/>
+    <rect fill="#8f1515" x="17" y="18.5" width="30" height="4"/>
+    <rect fill="#c92d2d" x="9" y="22.5" width="46" height="5" rx="2.5"/>
+    <rect fill="#c92d2d" x="20" y="30" width="24" height="15" rx="4"/>
+    <rect fill="#141415" x="20" y="33.5" width="24" height="4.5"/>
+    <path fill="#c92d2d" d="M12 60c0-8.5 4.6-12.6 11-13.6l9 8.6 9-8.6c6.4 1 11 5.1 11 13.6z"/>
+    <path fill="#141415" d="M30.6 51.6 32 53l1.4-1.4V60h-2.8z"/>
+  </symbol>
+</svg>
+<div class="wrap">
+  <header class="bar">
+    <img src="icon.png" alt="" width="34" height="34">
+    <span class="brand" id="brand">Spy</span>
+    <span class="label" id="label"></span>
+  </header>
+  <main>
+    <div class="deck">
+      <span class="under u3" aria-hidden="true"></span>
+      <span class="under u2" aria-hidden="true"></span>
+      <span class="under u1" aria-hidden="true"></span>
+      <button class="card" id="card" type="button" aria-expanded="false">
+        <span class="inner">
+          <span class="side back" id="back">
+            <span class="stamp" id="stamp" aria-hidden="true"></span>
+            <svg class="emblem" aria-hidden="true"><use href="#spy"/></svg>
+            <span class="name" id="name"></span>
+            <span class="tap" id="tap"></span>
+          </span>
+          <span class="side face" id="face" aria-hidden="true" aria-live="polite">
+            <svg class="mark" aria-hidden="true"><use href="#spy"/></svg>
+            <span class="mid">
+              <span class="lead" id="lead" hidden></span>
+              <span class="main" id="main"></span>
+            </span>
+            <span class="expl" id="expl" hidden></span>
+          </span>
+        </span>
+      </button>
     </div>
-  </div>
-</main>
+    <button class="key" id="hide" type="button" style="visibility: hidden"></button>
+    <p class="secret" id="secret"></p>
+    <section class="get">
+      <img src="icon.png" alt="" width="48" height="48">
+      <span class="txt"><b id="getBrand">Spy</b><p id="getNote"></p></span>
+      <div class="stores">
+        <a class="key primary" id="appstore" href="https://apps.apple.com/app/id1436433223?pt=118685303&amp;ct=spy_guest&amp;mt=8">App Store</a>
+        <a class="key" id="play" href="https://play.google.com/store/apps/details?id=com.matkavt.spy&amp;referrer=utm_source%3Dguest_card">Google Play</a>
+      </div>
+    </section>
+  </main>
+</div>
 <script>
 (function () {
   // Тексты страницы; роль и подпись на рубашке приходят из приложения уже на языке партии.
+  // brand — имя игры на языке страницы, label — подпись в шапке, stamp — печать на рубашке.
   var T = {
-    en: { tap: 'Tap to see your role', hide: 'Hide', secret: 'Don’t let anyone see your screen.', get: 'Host your own game on your phone', cta: 'Get Spy', broken: 'This card didn’t open. Ask the host to show your QR again.', title: 'Spy — your card' },
-    ru: { tap: 'Нажми, чтобы увидеть роль', hide: 'Скрыть', secret: 'Не показывай экран соседям.', get: 'Своя игра у тебя на телефоне', cta: 'Скачать «Шпион»', broken: 'Карта не открылась. Попроси хозяина показать твой QR ещё раз.', title: 'Шпион — твоя карта' },
-    uk: { tap: 'Натисни, щоб побачити роль', hide: 'Сховати', secret: 'Не показуй екран сусідам.', get: 'Своя гра у тебе на телефоні', cta: 'Завантажити «Шпигун»', broken: 'Карта не відкрилася. Попроси хазяїна показати твій QR ще раз.', title: 'Шпигун — твоя карта' },
-    de: { tap: 'Tippe, um deine Rolle zu sehen', hide: 'Verbergen', secret: 'Lass niemanden auf deinen Bildschirm schauen.', get: 'Leite dein eigenes Spiel auf deinem Handy', cta: 'Spy holen', broken: 'Die Karte ließ sich nicht öffnen. Bitte den Gastgeber, deinen QR-Code noch einmal zu zeigen.', title: 'Spy — deine Karte' },
-    fr: { tap: 'Touche pour voir ton rôle', hide: 'Masquer', secret: 'Ne laisse personne voir ton écran.', get: 'Lance ta propre partie sur ton téléphone', cta: 'Obtenir Spy', broken: 'La carte ne s’est pas ouverte. Demande à l’hôte de remontrer ton QR.', title: 'Spy — ta carte' },
-    es: { tap: 'Toca para ver tu rol', hide: 'Ocultar', secret: 'No dejes que nadie vea tu pantalla.', get: 'Organiza tu propia partida en tu móvil', cta: 'Descargar Spy', broken: 'La carta no se abrió. Pide al anfitrión que te muestre tu QR otra vez.', title: 'Spy — tu carta' },
-    tr: { tap: 'Rolünü görmek için dokun', hide: 'Gizle', secret: 'Ekranını kimseye gösterme.', get: 'Kendi oyununu telefonunda kur', cta: 'Spy’ı indir', broken: 'Kart açılmadı. Oyunu kurandan QR kodunu tekrar göstermesini iste.', title: 'Spy — kartın' }
+    en: { tap: 'Tap to see your role', hide: 'Hide', secret: 'Don’t let anyone see your screen.', get: 'Host your own game on your phone', cta: 'Get the game', broken: 'This card didn’t open. Ask the host to show your QR again.', title: 'Spy — your card', brand: 'Spy', label: 'Player card', stamp: 'Top secret' },
+    ru: { tap: 'Нажми, чтобы увидеть роль', hide: 'Скрыть', secret: 'Не показывай экран соседям.', get: 'Своя игра у тебя на телефоне', cta: 'Скачать игру', broken: 'Карта не открылась. Попроси хозяина показать твой QR ещё раз.', title: 'Шпион — твоя карта', brand: 'Шпион', label: 'Карта игрока', stamp: 'Секретно' },
+    uk: { tap: 'Натисни, щоб побачити роль', hide: 'Сховати', secret: 'Не показуй екран сусідам.', get: 'Своя гра у тебе на телефоні', cta: 'Завантажити гру', broken: 'Карта не відкрилася. Попроси хазяїна показати твій QR ще раз.', title: 'Шпигун — твоя карта', brand: 'Шпигун', label: 'Карта гравця', stamp: 'Таємно' },
+    be: { tap: 'Націсні, каб убачыць ролю', hide: 'Схаваць', secret: 'Не паказвай экран суседзям.', get: 'Свая гульня ў цябе на тэлефоне', cta: 'Спампаваць гульню', broken: 'Карта не адкрылася. Папрасі гаспадара паказаць твой QR яшчэ раз.', title: 'Шпіён — твая карта', brand: 'Шпіён', label: 'Карта гульца', stamp: 'Сакрэтна' },
+    kk: { tap: 'Рөліңді көру үшін бас', hide: 'Жасыру', secret: 'Экраныңды ешкімге көрсетпе.', get: 'Өз ойыныңды телефоныңда өткіз', cta: 'Ойынды жүктеп алу', broken: 'Карта ашылмады. Жүргізушіден QR кодыңды қайта көрсетуін сұра.', title: 'Тыңшы — сенің картаң', brand: 'Тыңшы', label: 'Ойыншы картасы', stamp: 'Құпия' },
+    sr: { tap: 'Кликните да бисте видели своју улогу', hide: 'Сакриј', secret: 'Не дајте никоме да види ваш екран.', get: 'Покрените своју игру на свом телефону', cta: 'Преузми игру', broken: 'Карта се није отворила. Замолите домаћина да вам поново покаже QR код.', title: 'Шпијун — ваша карта', brand: 'Шпијун', label: 'Карта играча', stamp: 'Строго поверљиво' },
+    de: { tap: 'Tippe, um deine Rolle zu sehen', hide: 'Verbergen', secret: 'Lass niemanden auf deinen Bildschirm schauen.', get: 'Leite dein eigenes Spiel auf deinem Handy', cta: 'Spiel laden', broken: 'Die Karte ließ sich nicht öffnen. Bitte den Gastgeber, deinen QR-Code noch einmal zu zeigen.', title: 'Spion — deine Karte', brand: 'Spion', label: 'Spielerkarte', stamp: 'Streng geheim' },
+    fr: { tap: 'Touche pour voir ton rôle', hide: 'Masquer', secret: 'Ne laisse personne voir ton écran.', get: 'Lance ta propre partie sur ton téléphone', cta: 'Télécharger le jeu', broken: 'La carte ne s’est pas ouverte. Demande à l’hôte de remontrer ton QR.', title: 'Espion — ta carte', brand: 'Espion', label: 'Carte du joueur', stamp: 'Top secret' },
+    es: { tap: 'Toca para ver tu rol', hide: 'Ocultar', secret: 'No dejes que nadie vea tu pantalla.', get: 'Organiza tu propia partida en tu móvil', cta: 'Descargar el juego', broken: 'La carta no se abrió. Pide al anfitrión que te muestre tu QR otra vez.', title: 'Espía — tu carta', brand: 'Espía', label: 'Carta del jugador', stamp: 'Alto secreto' },
+    it: { tap: 'Tocca per vedere il tuo ruolo', hide: 'Nascondi', secret: 'Non far vedere lo schermo a nessuno.', get: 'Organizza la tua partita sul telefono', cta: 'Scarica il gioco', broken: 'La carta non si è aperta. Chiedi a chi conduce di mostrarti di nuovo il tuo QR.', title: 'Spia — la tua carta', brand: 'Spia', label: 'Carta del giocatore', stamp: 'Top secret' },
+    pt: { tap: 'Toque para ver o seu papel', hide: 'Esconder', secret: 'Não deixe ninguém ver a sua tela.', get: 'Organize o seu próprio jogo no celular', cta: 'Baixar o jogo', broken: 'A carta não abriu. Peça ao anfitrião para mostrar o seu QR de novo.', title: 'Espião — sua carta', brand: 'Espião', label: 'Carta do jogador', stamp: 'Ultrassecreto' },
+    pl: { tap: 'Dotknij, aby zobaczyć swoją rolę', hide: 'Ukryj', secret: 'Nie pokazuj nikomu ekranu.', get: 'Poprowadź własną grę na telefonie', cta: 'Pobierz grę', broken: 'Karta się nie otworzyła. Poproś prowadzącego, by jeszcze raz pokazał twój kod QR.', title: 'Szpieg — twoja karta', brand: 'Szpieg', label: 'Karta gracza', stamp: 'Ściśle tajne' },
+    tr: { tap: 'Rolünü görmek için dokun', hide: 'Gizle', secret: 'Ekranını kimseye gösterme.', get: 'Kendi oyununu telefonunda kur', cta: 'Oyunu indir', broken: 'Kart açılmadı. Oyunu kurandan QR kodunu tekrar göstermesini iste.', title: 'Casus — kartın', brand: 'Casus', label: 'Oyuncu kartı', stamp: 'Çok gizli' },
+    ja: { tap: 'タップして役割を見る', hide: '隠す', secret: '画面を誰にも見せないでください。', get: '自分のスマホでゲームを主催しよう', cta: 'ゲームを入手', broken: 'カードを開けませんでした。ホストにもう一度QRコードを見せてもらってください。', title: 'スパイ — あなたのカード', brand: 'スパイ', label: 'プレイヤーカード', stamp: '極秘' },
+    ko: { tap: '탭해서 역할 확인', hide: '숨기기', secret: '다른 사람이 화면을 보지 않게 하세요.', get: '내 폰으로 직접 게임을 열어 보세요', cta: '게임 받기', broken: '카드가 열리지 않았어요. 호스트에게 QR 코드를 다시 보여 달라고 하세요.', title: '스파이 — 내 카드', brand: '스파이', label: '플레이어 카드', stamp: '일급 비밀' },
+    zh: { tap: '点击查看你的身份', hide: '隐藏', secret: '别让任何人看到你的屏幕。', get: '在你的手机上主持自己的游戏', cta: '下载游戏', broken: '卡片没有打开。请主持人再给你看一次二维码。', title: '间谍 — 你的卡片', brand: '间谍', label: '玩家卡片', stamp: '绝密' },
+    th: { tap: 'แตะเพื่อดูบทบาทของคุณ', hide: 'ซ่อน', secret: 'อย่าให้ใครเห็นหน้าจอของคุณ', get: 'เป็นเจ้าภาพเกมของคุณเองบนมือถือ', cta: 'ดาวน์โหลดเกม', broken: 'การ์ดไม่เปิด ขอให้เจ้าภาพแสดง QR ของคุณอีกครั้ง', title: 'สายลับ — การ์ดของคุณ', brand: 'สายลับ', label: 'การ์ดผู้เล่น', stamp: 'ลับสุดยอด' },
+    hi: { tap: 'अपनी भूमिका देखने के लिए टैप करें', hide: 'छिपाएँ', secret: 'किसी को अपनी स्क्रीन न देखने दें।', get: 'अपने फ़ोन पर अपना खेल चलाएँ', cta: 'गेम डाउनलोड करें', broken: 'कार्ड नहीं खुला। होस्ट से अपना QR फिर से दिखाने को कहें।', title: 'जासूस — आपका कार्ड', brand: 'जासूस', label: 'खिलाड़ी कार्ड', stamp: 'अति गोपनीय' },
+    bn: { tap: 'আপনার ভূমিকা দেখতে আলতো চাপুন', hide: 'লুকান', secret: 'কাউকে আপনার স্ক্রিন দেখতে দেবেন না।', get: 'নিজের ফোনে নিজের খেলা চালান', cta: 'গেমটি ডাউনলোড করুন', broken: 'কার্ডটি খোলেনি। হোস্টকে আবার আপনার QR দেখাতে বলুন।', title: 'গুপ্তচর — আপনার কার্ড', brand: 'গুপ্তচর', label: 'খেলোয়াড়ের কার্ড', stamp: 'অতি গোপনীয়' },
+    ar: { tap: 'اضغط لترى دورك', hide: 'إخفاء', secret: 'لا تدع أحدًا يرى شاشتك.', get: 'نظّم لعبتك الخاصة على هاتفك', cta: 'حمّل اللعبة', broken: 'لم تُفتح البطاقة. اطلب من المضيف أن يعرض رمز QR الخاص بك مرة أخرى.', title: 'الجاسوس — بطاقتك', brand: 'الجاسوس', label: 'بطاقة اللاعب', stamp: 'سري للغاية' },
+    he: { tap: 'הקישו כדי לראות את התפקיד', hide: 'הסתרה', secret: 'אל תתנו לאף אחד לראות את המסך.', get: 'ארגנו משחק משלכם בטלפון', cta: 'להורדת המשחק', broken: 'הכרטיס לא נפתח. בקשו מהמארח להציג שוב את קוד ה-QR שלכם.', title: 'המרגל — הכרטיס שלך', brand: 'המרגל', label: 'כרטיס שחקן', stamp: 'סודי ביותר' },
+    fa: { tap: 'برای دیدن نقشت ضربه بزن', hide: 'پنهان کن', secret: 'نگذار کسی صفحه‌ات را ببیند.', get: 'بازی خودت را روی گوشی‌ات راه بینداز', cta: 'دریافت بازی', broken: 'کارت باز نشد. از میزبان بخواه دوباره QR تو را نشان دهد.', title: 'جاسوس — کارت تو', brand: 'جاسوس', label: 'کارت بازیکن', stamp: 'کاملاً سری' },
+    ckb: { tap: 'دەستی لێبدە بۆ ئەوەی ڕۆڵەکەت ببینیت', hide: 'شاردنەوە', secret: 'مەهێڵە کەس شاشەکەت ببینێت.', get: 'یاری خۆت لەسەر مۆبایلەکەت ڕێکبخە', cta: 'یارییەکە دابگرە', broken: 'کارتەکە نەکرایەوە. داوا لە خانەخوێ بکە جارێکی تر QR ەکەت پیشان بداتەوە.', title: 'سیخوڕ — کارتەکەت', brand: 'سیخوڕ', label: 'کارتی یاریزان', stamp: 'زۆر نهێنی' }
   };
-  var lang = '', data = null;
+  var data = null;
   try {
     var raw = location.hash.slice(1).replace(/-/g, '+').replace(/_/g, '/');
     while (raw.length % 4) raw += '=';
@@ -94,23 +229,30 @@
     data = JSON.parse(new TextDecoder('utf-8').decode(bytes));
     if (!data || data.v !== 1 || !data.m) data = null;
   } catch (e) { data = null; }
-  lang = ((data && data.g) || navigator.language || 'en').slice(0, 2).toLowerCase();
+  // Код языка: «ru», «zh-Hans», «sr-Cyrl», «pt_BR» → основа; iw — старый код иврита, ku/ckb — курдский
+  // (в игре сорани, арабица; приложение шлёт ckb).
+  var lang = String((data && data.g) || navigator.language || 'en').split(/[-_]/)[0].toLowerCase();
+  lang = { iw: 'he', ku: 'ckb' }[lang] || lang;
   var S = T[lang] || T.en;
-  document.documentElement.lang = lang;
-  if (/^(ar|fa|he|ur)$/.test(lang)) document.documentElement.dir = 'rtl';
+  document.documentElement.lang = T[lang] ? lang : 'en';
+  if (/^(ar|fa|he|ur|ckb)$/.test(lang)) document.documentElement.dir = 'rtl';
   document.title = S.title;
 
   var $ = function (id) { return document.getElementById(id); };
+  $('brand').textContent = S.brand;
+  $('getBrand').textContent = S.brand;
+  $('label').textContent = S.label;
+  $('stamp').textContent = S.stamp;
   $('secret').textContent = S.secret;
   $('getNote').textContent = S.get;
   $('hide').textContent = S.hide;
 
-  // Магазин своей платформы — одной кнопкой.
+  // Магазин своей платформы — одной красной клавишей; на компьютере — обе.
   var ua = navigator.userAgent || '';
   var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
   if (ios || android) {
     var keep = ios ? $('appstore') : $('play'), drop = ios ? $('play') : $('appstore');
-    drop.hidden = true; keep.classList.remove('alt'); keep.textContent = S.cta;
+    drop.hidden = true; keep.className = 'key primary'; keep.textContent = S.cta;
   }
 
   var card = $('card');
@@ -120,19 +262,46 @@
     card.disabled = true;
     return;
   }
+  ['name', 'tap', 'lead', 'main', 'expl'].forEach(function (id) { $(id).dir = 'auto'; });
   $('name').textContent = data.n || '';
   $('tap').textContent = data.t || S.tap;
   $('lead').textContent = data.l || '';
   $('main').textContent = data.m;
   $('expl').textContent = data.e || '';
+  $('lead').hidden = !data.l;
+  $('expl').hidden = !data.e;
 
   function show(open) {
     card.classList.toggle('open', open);
-    $('name').hidden = open; $('tap').hidden = open;
-    $('lead').hidden = !open || !data.l; $('main').hidden = !open; $('expl').hidden = !open || !data.e;
-    $('hide').hidden = !open;
+    card.setAttribute('aria-expanded', open ? 'true' : 'false');
+    $('back').setAttribute('aria-hidden', open ? 'true' : 'false');
+    $('face').setAttribute('aria-hidden', open ? 'false' : 'true');
+    // Место под «Скрыть» занято всегда: иначе при открытии колода сжималась бы и лицо не влезало.
+    $('hide').style.visibility = open ? 'visible' : 'hidden';
   }
-  card.addEventListener('click', function () { if (!card.classList.contains('open')) show(true); });
+  // Длинное слово не рвём посреди: кегль ужимается под ширину карты, как у главной строки в приложении
+  // (CardsViewController.keyFont); слово шире карты и на наименьшем кегле — тогда уже перенос где угодно.
+  function fit(el, minPx) {
+    el.style.fontSize = ''; el.style.overflowWrap = '';
+    var size = parseFloat(getComputedStyle(el).fontSize);
+    while (el.scrollWidth > el.clientWidth + 1 && size > minPx) { size -= 1; el.style.fontSize = size + 'px'; }
+    if (el.scrollWidth > el.clientWidth + 1) el.style.overflowWrap = 'anywhere';
+  }
+  // Лицо по высоте: на маленьком экране (SE) длинное место с ролью и пояснение не влезают — ужимаем
+  // главную строку дальше, затем убираем значок сверху.
+  function fitFace() {
+    var face = $('face'), main = $('main'), mark = face.querySelector('.mark');
+    mark.style.display = '';
+    var size = parseFloat(main.style.fontSize || getComputedStyle(main).fontSize);
+    while (face.scrollHeight > face.clientHeight + 1 && size > 16) { size -= 1; main.style.fontSize = size + 'px'; }
+    if (face.scrollHeight > face.clientHeight + 1) mark.style.display = 'none';
+  }
+  function fitAll() { fit($('name'), 16); fit($('main'), 14); fitFace(); }
+  fitAll();
+  window.addEventListener('resize', fitAll);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+
+  card.addEventListener('click', function () { show(!card.classList.contains('open')); });
   $('hide').addEventListener('click', function () { show(false); card.focus(); });
   show(false);
 })();

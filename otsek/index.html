@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Otsek · print and play</title>
+<meta name="description" content="Otsek: a hostless hidden-role game for 4–10 players, played with two standard decks. Free print-and-play prototype and an online table.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=PT+Sans:wght@400;700&display=swap">
+<style>
+:root { --bg: #0d1316; --panel: #151e22; --fg: #e4ecee; --muted: #8b9aa1; --line: #29373d; --accent: #2fb6bd; --ink: #062a2c;
+  --display: Oswald, 'Arial Narrow', Arial, sans-serif; --body: 'PT Sans', 'Segoe UI', Arial, sans-serif; color-scheme: dark }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.5 var(--body) }
+main { max-width: 760px; margin: 0 auto; padding: 40px max(18px, env(safe-area-inset-right, 0px)) 64px max(18px, env(safe-area-inset-left, 0px)); display: grid; gap: 28px }
+h1, h2 { font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; margin: 0; text-wrap: balance }
+h1 { font-size: clamp(40px, 9vw, 64px); color: var(--accent); letter-spacing: .12em }
+h2 { font-size: 20px }
+p { margin: 0 0 10px; max-width: 62ch }
+.muted { color: var(--muted) }
+.actions { display: flex; flex-wrap: wrap; gap: 10px }
+a.btn { display: inline-block; font-weight: 700; text-decoration: none; border-radius: 8px; padding: 12px 18px; border: 1px solid var(--accent) }
+a.btn.main { background: var(--accent); color: var(--ink) }
+a.btn.alt { color: var(--accent) }
+a { color: var(--accent) }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: grid; gap: 12px }
+ul { margin: 0; padding-left: 20px }
+.lang { border-top: 1px solid var(--line); padding-top: 24px }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Otsek</h1>
+    <p>A hidden-role game for 4–10 players, 45–60 minutes. The station has lost contact and rescue arrives in four nights. The crew must keep the air flowing, while a few traitors quietly break things. <b>The station never lies: every morning the cards show what each room gave. People lie.</b></p>
+  </header>
+
+  <section>
+    <h2>Print and play</h2>
+    <p>No host and no app. You need two identical standard 52-card decks and five or six printed A4 sheets: the rules, the caller’s sheet with the log, and room cards to cut out.</p>
+    <div class="actions">
+      <a class="btn main" href="otsek-pnp-en.pdf">Download the PDF (English)</a>
+      <a class="btn alt" href="otsek-pnp-ru.pdf">Скачать PDF (по-русски)</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Play online</h2>
+    <p>One screen is the table: share it on a call. Everyone else joins from their own phone with a five-letter code. The page does the station’s work, so there is no shuffling or peeking at cards.</p>
+    <div class="actions"><a class="btn main" href="play/">Open the online table</a></div>
+  </section>
+
+  <section>
+    <h2>Tell us how it went</h2>
+    <p>This is a prototype, and every table helps. After your game, please fill in the five-minute form: where you got stuck, what gave secrets away, and whether you’d play again.</p>
+    <div class="actions"><a class="btn alt" href="https://forms.gle/6MN7taz4SeeT9V6GA">forms.gle/6MN7taz4SeeT9V6GA</a></div>
+  </section>
+
+  <section class="lang" lang="ru">
+    <h2>По-русски</h2>
+    <p>«Отсек» — тайная игра на 4–10 человек, 45–60 минут. Станция потеряла связь, спасатели прилетят через четыре ночи. Экипаж собирает воздух, предатели тихо ломают отсеки. Станция не лжёт, люди лгут.</p>
+    <ul>
+      <li><a href="otsek-pnp-ru.pdf">Печатная версия</a>: две одинаковые обычные колоды по 52 карты и пять-шесть листов А4.</li>
+      <li><a href="play/">Онлайн-стол</a>: один экран показывают всем, игроки заходят с телефонов по коду.</li>
+      <li>После партии — <a href="https://forms.gle/6MN7taz4SeeT9V6GA">анкета на пять минут</a>. Это прототип, нам важен каждый стол.</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

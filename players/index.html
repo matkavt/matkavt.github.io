@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Где найти игроков · Find players — Mafia, Werewolf, Spy, Bunker</title>
+<meta name="description" content="Клубы и сообщества, где играют в мафию, оборотней, шпиона, бункер и другие игры для компании. Clubs and groups to play Mafia, Werewolf, Spy and Bunker with people.">
+<style>
+  :root {
+    --bg: #0f1012; --surface: #17191d; --surface2: #1e2126; --line: #2c3037; --text: #f2f1ee; --muted: #9aa0a8;
+    --red: #e0323f; --red-text: #f0525e; --chip: #23262c;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 52rem; margin: 0 auto; padding-block: max(2.2rem, env(safe-area-inset-top, 0px)) 4rem;
+    padding-left: max(1.1rem, env(safe-area-inset-left, 0px)); padding-right: max(1.1rem, env(safe-area-inset-right, 0px)); }
+  .kicker { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--red-text); font-weight: 700; }
+  h1 { font-size: clamp(1.9rem, 6vw, 2.6rem); line-height: 1.1; margin: .4rem 0 .5rem; text-wrap: balance; }
+  .lead { color: var(--muted); margin: 0 0 1.6rem; max-width: 40rem; }
+  .label { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 1.1rem 0 .45rem; font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .chip { appearance: none; border: 1px solid var(--line); background: var(--chip); color: var(--text);
+    border-radius: 999px; padding: .42rem .85rem; font: inherit; font-size: .93rem; cursor: pointer; min-height: 40px; }
+  .chip[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; font-weight: 600; }
+  .chip:focus-visible { outline: 2px solid var(--red-text); outline-offset: 2px; }
+  .results { margin-top: 1.6rem; display: grid; gap: .7rem; }
+  .group { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 1rem 0 0; font-weight: 600; }
+  .card { display: block; text-decoration: none; color: inherit; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; padding: .85rem 1rem; transition: border-color .15s, background .15s; min-width: 0; }
+  .card:hover { border-color: #4a4f58; background: var(--surface2); }
+  .card b { display: block; font-size: 1.02rem; }
+  .card .meta { color: var(--muted); font-size: .88rem; margin-top: .15rem; overflow-wrap: anywhere; }
+  .card .games { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .45rem; }
+  .card .games span { font-size: .75rem; color: #c9ccd2; background: var(--chip); border-radius: 6px; padding: .1rem .45rem; }
+  .empty { background: var(--surface); border: 1px dashed var(--line); border-radius: 14px; padding: 1rem; color: var(--muted); }
+  .empty a { color: var(--red-text); }
+  h2 { font-size: 1.35rem; margin: 3rem 0 .3rem; }
+  .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .8rem; margin-top: 1rem; }
+  .app { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.05rem; min-width: 0; display: flex; flex-direction: column; gap: .35rem; }
+  .app h3 { margin: 0; font-size: 1.1rem; }
+  .app p { margin: 0; color: var(--muted); font-size: .92rem; }
+  .app .stores { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: auto; padding-top: .5rem; }
+  .app .stores a { font-size: .85rem; color: var(--text); text-decoration: none; border: 1px solid var(--line); border-radius: 8px; padding: .3rem .6rem; }
+  .app .stores a:hover { border-color: var(--red); }
+  .foot { margin-top: 3rem; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); padding-top: 1.2rem; }
+  .foot a { color: var(--red-text); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker" id="k"></div>
+  <h1 id="t"></h1>
+  <p class="lead" id="l"></p>
+
+  <div class="label" id="langLabel"></div>
+  <div class="chips" id="langs" role="group"></div>
+  <div class="label" id="gameLabel"></div>
+  <div class="chips" id="games" role="group"></div>
+
+  <div class="results" id="results" aria-live="polite"></div>
+
+  <h2 id="appsTitle"></h2>
+  <div class="apps" id="apps"></div>
+
+  <p class="foot" id="foot"></p>
+</div>
+
+<script>
+// Сообщества ведут их организаторы; здесь только ссылки. Каждая открыта и проверена
+// 11.12.2026 (размеры — с их страниц). Конкурентов (свои приложения-игры) не ставим.
+// Новые — по письму организаторов.
+const LANGS = [
+  ['ru', 'Русский'], ['en', 'English'], ['es', 'Español'], ['pt', 'Português'], ['fr', 'Français'],
+  ['de', 'Deutsch'], ['it', 'Italiano'], ['tr', 'Türkçe'], ['ja', '日本語'],
+];
+const GAMES = {
+  all:      { ru: 'Все игры', en: 'All games', es: 'Todos', pt: 'Todos', fr: 'Tous', de: 'Alle', it: 'Tutti', tr: 'Hepsi', ja: 'すべて' },
+  mafia:    { ru: 'Мафия', en: 'Mafia', es: 'Mafia', pt: 'Máfia', fr: 'Mafia', de: 'Mafia', it: 'Mafia', tr: 'Mafya', ja: 'マフィア' },
+  werewolf: { ru: 'Оборотни', en: 'Werewolf', es: 'Hombres lobo', pt: 'Lobisomem', fr: 'Loups-garous', de: 'Werwölfe', it: 'Lupi mannari', tr: 'Kurt Adamlar', ja: '人狼' },
+  spy:      { ru: 'Шпион', en: 'Spy', es: 'Espía', pt: 'Espião', fr: 'Espion', de: 'Spion', it: 'Spia', tr: 'Casus', ja: 'スパイ' },
+  bunker:   { ru: 'Бункер', en: 'Bunker', es: 'Búnker', pt: 'Bunker', fr: 'Bunker', de: 'Bunker', it: 'Bunker', tr: 'Sığınak', ja: 'バンカー' },
+  chancellor: { ru: 'Тайный канцлер', en: 'Secret Chancellor', es: 'Canciller secreto', pt: 'Chanceler secreto', fr: 'Chancelier secret', de: 'Geheimer Kanzler', it: 'Cancelliere segreto', tr: 'Gizli Şansölye', ja: '秘密の宰相' },
+  onenight: { ru: 'Одна ночь', en: 'Swap Night', es: 'Una noche', pt: 'Uma noite', fr: 'Une nuit', de: 'Eine Nacht', it: 'Una notte', tr: 'Tek gece', ja: '一夜' },
+  otsek:    { ru: 'Отсек', en: 'Otsek', es: 'Otsek', pt: 'Otsek', fr: 'Otsek', de: 'Otsek', it: 'Otsek', tr: 'Otsek', ja: 'Otsek' },
+  party:    { ru: 'Настолки', en: 'Board games', es: 'Juegos de mesa', pt: 'Jogos de tabuleiro', fr: 'Jeux de société', de: 'Brettspiele', it: 'Giochi da tavolo', tr: 'Kutu oyunları', ja: 'ボードゲーム' },
+};
+const UI = {
+  ru: { k: 'Игры для компании', t: 'Где найти игроков', l: 'Клубы и сообщества, где собираются играть. Их ведут сами организаторы — мы только собрали ссылки. Приложение можно взять с собой: оно раздаст роли и проведёт ночь.', lang: 'Язык', game: 'Игра', online: 'Онлайн', live: 'Вживую', members: 'участников', subs: 'подписчиков', apps: 'Наши игры', empty: 'Для этого языка и игры пока ничего не нашли. Поищите группы рядом:', near: 'группы рядом на Meetup', foot: 'Ведёте клуб или сообщество и хотите сюда? Нашли устаревшую ссылку? Напишите: ' },
+  en: { k: 'Party games', t: 'Find people to play with', l: 'Clubs and groups where people meet to play. They are run by their own organisers — we only collected the links. Bring the app along: it deals the roles and runs the night.', lang: 'Language', game: 'Game', online: 'Online', live: 'In person', members: 'members', subs: 'subscribers', apps: 'Our games', empty: 'Nothing found for this language and game yet. Look for groups near you:', near: 'groups near you on Meetup', foot: 'Run a club or group and want to be listed? Found a dead link? Write to ' },
+  es: { k: 'Juegos para grupos', t: 'Dónde encontrar jugadores', l: 'Clubes y grupos donde la gente se reúne a jugar. Los llevan sus organizadores; nosotros solo reunimos los enlaces.', lang: 'Idioma', game: 'Juego', online: 'En línea', live: 'En persona', members: 'miembros', subs: 'suscriptores', apps: 'Nuestros juegos', empty: 'Aún no encontramos nada para este idioma y juego. Busca grupos cerca de ti:', near: 'grupos cerca en Meetup', foot: '¿Organizas un club o grupo y quieres aparecer aquí? Escríbenos: ' },
+  pt: { k: 'Jogos para grupos', t: 'Onde encontrar jogadores', l: 'Clubes e grupos onde as pessoas se reúnem para jogar. Quem cuida deles são os organizadores; nós só reunimos os links.', lang: 'Idioma', game: 'Jogo', online: 'Online', live: 'Presencial', members: 'membros', subs: 'inscritos', apps: 'Nossos jogos', empty: 'Ainda não achamos nada para este idioma e jogo. Procure grupos perto de você:', near: 'grupos perto no Meetup', foot: 'Organiza um clube ou grupo e quer aparecer aqui? Escreva para ' },
+  fr: { k: 'Jeux d’ambiance', t: 'Où trouver des joueurs', l: 'Clubs et groupes où l’on se retrouve pour jouer. Ils sont animés par leurs organisateurs — nous avons seulement réuni les liens.', lang: 'Langue', game: 'Jeu', online: 'En ligne', live: 'En vrai', members: 'membres', subs: 'abonnés', apps: 'Nos jeux', empty: 'Rien trouvé pour cette langue et ce jeu pour l’instant. Cherchez des groupes près de chez vous :', near: 'groupes proches sur Meetup', foot: 'Vous animez un club ou un groupe et voulez apparaître ici ? Écrivez à ' },
+  de: { k: 'Partyspiele', t: 'Mitspieler finden', l: 'Clubs und Gruppen, in denen man sich zum Spielen trifft. Sie werden von ihren Organisatoren betrieben — wir haben nur die Links gesammelt.', lang: 'Sprache', game: 'Spiel', online: 'Online', live: 'Vor Ort', members: 'Mitglieder', subs: 'Abonnenten', apps: 'Unsere Spiele', empty: 'Für diese Sprache und dieses Spiel haben wir noch nichts gefunden. Gruppen in deiner Nähe:', near: 'Gruppen in der Nähe auf Meetup', foot: 'Du leitest einen Club oder eine Gruppe und möchtest hier stehen? Schreib an ' },
+  it: { k: 'Giochi di gruppo', t: 'Dove trovare giocatori', l: 'Club e gruppi dove ci si ritrova a giocare. Li gestiscono i loro organizzatori: noi abbiamo solo raccolto i link.', lang: 'Lingua', game: 'Gioco', online: 'Online', live: 'Dal vivo', members: 'membri', subs: 'iscritti', apps: 'I nostri giochi', empty: 'Per questa lingua e questo gioco non abbiamo ancora trovato nulla. Cerca gruppi vicino a te:', near: 'gruppi vicini su Meetup', foot: 'Gestisci un club o un gruppo e vuoi comparire qui? Scrivi a ' },
+  tr: { k: 'Grup oyunları', t: 'Oyuncu nerede bulunur', l: 'İnsanların oynamak için buluştuğu kulüpler ve gruplar. Onları kendi organizatörleri yönetir; biz yalnızca bağlantıları topladık.', lang: 'Dil', game: 'Oyun', online: 'Çevrim içi', live: 'Yüz yüze', members: 'üye', subs: 'abone', apps: 'Oyunlarımız', empty: 'Bu dil ve oyun için henüz bir şey bulamadık. Yakınındaki grupları ara:', near: 'Meetup’ta yakındaki gruplar', foot: 'Bir kulüp ya da grup mu yönetiyorsun, burada yer almak ister misin? Yaz: ' },
+  ja: { k: 'パーティーゲーム', t: '一緒に遊ぶ仲間を探す', l: '人が集まって遊ぶクラブやグループ。運営はそれぞれの主催者で、私たちはリンクを集めただけです。', lang: '言語', game: 'ゲーム', online: 'オンライン', live: '対面', members: 'メンバー', subs: '登録者', apps: '私たちのゲーム', empty: 'この言語とゲームではまだ見つかっていません。近くのグループを探す：', near: 'Meetupで近くのグループ', foot: 'クラブやグループを運営していて掲載を希望する方は、こちらへ：' },
+};
+// where: 'online' или город; size: [число, 'members'|'subs']
+const C = [
+  // --- Русский ---
+  { lang: 'ru', games: ['mafia'], name: 'mafia.game', note: { ru: 'афиша клубов мафии по городам и запись на игры' }, url: 'https://mafia.game/', where: 'online' },
+  { lang: 'ru', games: ['mafia'], name: 'Prospect’s mafia club', where: 'Москва', platform: 'Telegram', url: 'https://t.me/prospectsmafia', size: [637, 'subs'] },
+  { lang: 'ru', games: ['mafia'], name: 'TITAN', where: 'Москва', platform: 'Telegram', url: 'https://t.me/titanmafiaclub' },
+  { lang: 'ru', games: ['mafia'], name: 'Red Elvis Mafia', where: 'Москва', platform: 'ВКонтакте', url: 'https://vk.com/remafia' },
+  { lang: 'ru', games: ['mafia'], name: 'Versailles', where: 'Москва', platform: 'Telegram', url: 'https://t.me/versailles_mafia' },
+  { lang: 'ru', games: ['mafia'], name: 'Мафия Питер', where: 'Санкт-Петербург', note: { ru: 'с 2010 года' }, url: 'https://mafiapiter.ru/' },
+  { lang: 'ru', games: ['mafia'], name: 'Red & Black', where: 'Санкт-Петербург', note: { ru: 'мафия и интеллектуальные игры' }, url: 'https://www.redandblack.ru/' },
+  { lang: 'ru', games: ['mafia'], name: 'FoxМафия', where: 'Санкт-Петербург', platform: 'Telegram', url: 'https://t.me/foxmafia_spb', size: [212, 'subs'] },
+  { lang: 'ru', games: ['mafia'], name: 'ИллюZия ОбмаNа', where: 'Санкт-Петербург', platform: 'ВКонтакте', note: { ru: 'есть школа мафии' }, url: 'https://vk.com/revenge_mafia' },
+  { lang: 'ru', games: ['mafia'], name: 'TITAN SPb', where: 'Санкт-Петербург', platform: 'ВКонтакте', url: 'https://vk.com/titanspbmafia' },
+  { lang: 'ru', games: ['mafia'], name: 'MAFIA STYLE', where: 'Казань', platform: 'Telegram', url: 'https://t.me/mafia_style_kzn', size: [602, 'subs'] },
+  { lang: 'ru', games: ['mafia'], name: 'UMAF', where: 'Нижний Новгород', platform: 'Telegram', url: 'https://t.me/umaf_nn_public', size: [225, 'subs'] },
+  { lang: 'ru', games: ['mafia'], name: 'Legendary (Ural Mafia Club)', where: 'Екатеринбург', platform: 'ВКонтакте', url: 'https://vk.com/umc_mafia' },
+  { lang: 'ru', games: ['mafia'], name: 'HeadShot', where: 'Краснодар', platform: 'ВКонтакте', url: 'https://vk.com/head_shot_krasnodar' },
+  { lang: 'ru', games: ['mafia'], name: 'Мафия Инк.', where: 'Кемерово, Новокузнецк, Новосибирск, Красноярск, Томск', url: 'https://mafiainc.ru/' },
+  { lang: 'ru', games: ['mafia'], name: 'HeadShot Yerevan', where: 'Ереван', platform: 'ВКонтакте', url: 'https://vk.com/headshot_erevan' },
+  { lang: 'ru', games: ['mafia'], name: 'VANMO Mafia', where: 'Тбилиси', platform: 'Telegram', url: 'https://t.me/vanmo_mafia', size: [964, 'members'] },
+  { lang: 'ru', games: ['mafia'], name: 'Маска 2.0', where: 'Израиль', platform: 'Telegram', url: 'https://t.me/ministryofmafia', size: [299, 'subs'] },
+  { lang: 'ru', games: ['party', 'spy', 'bunker'], name: 'Мосигра', where: 'online', platform: 'Telegram', note: { ru: 'игротеки в магазинах по всей стране' }, url: 'https://t.me/mosigra', size: [16600, 'subs'] },
+  { lang: 'ru', games: ['party'], name: 'Клубы магазинов Hobby Games', where: 'online', platform: 'ВКонтакте', note: { ru: 'список клубов по городам' }, url: 'https://vk.com/@hobby_games-kluby-magazinov-hobby-games' },
+  { lang: 'ru', games: ['otsek'], name: 'Отсек: онлайн-стол', note: { ru: 'новая игра — сыграть в браузере с телефонов' }, url: 'https://matkavt.github.io/otsek/play/', where: 'online' },
+  // --- English ---
+  { lang: 'en', games: ['party', 'mafia', 'werewolf'], name: 'Get Gaming Online', where: 'online', platform: 'Meetup', url: 'https://www.meetup.com/get-gaming-online/', size: [5430, 'members'] },
+  { lang: 'en', games: ['mafia', 'werewolf', 'spy', 'chancellor', 'onenight'], name: 'r/socialdeduction', where: 'online', platform: 'Reddit', url: 'https://www.reddit.com/r/socialdeduction/' },
+  { lang: 'en', games: ['werewolf', 'onenight'], name: 'r/werewolf', where: 'online', platform: 'Reddit', url: 'https://www.reddit.com/r/werewolf/' },
+  { lang: 'en', games: ['party'], name: 'r/lfg — looking for group', where: 'online', platform: 'Reddit', url: 'https://www.reddit.com/r/lfg/' },
+  { lang: 'en', games: ['mafia', 'werewolf', 'spy', 'chancellor', 'onenight'], name: 'Social Deduction Games ONLINE', where: 'online', platform: 'Meetup · Zoom', url: 'https://www.meetup.com/social-deduction-group/', size: [2106, 'members'] },
+  { lang: 'en', games: ['chancellor'], name: 'Secret Hitler players', where: 'online', platform: 'Steam', url: 'https://steamcommunity.com/groups/SecrHit', size: [190, 'members'] },
+  { lang: 'en', games: ['werewolf', 'mafia', 'spy', 'chancellor', 'party'], name: 'Social Games London', where: 'London', platform: 'Meetup', url: 'https://www.meetup.com/socialgameslondon/', size: [1879, 'members'] },
+  { lang: 'en', games: ['werewolf'], name: 'Play Werewolf: London', where: 'London', platform: 'Meetup', url: 'https://www.meetup.com/play-werewolf-london/', size: [322, 'members'] },
+  { lang: 'en', games: ['party'], name: 'Tabletop Manchester', where: 'Manchester', platform: 'Meetup', url: 'https://www.meetup.com/tabletop-manchester/', size: [3404, 'members'] },
+  { lang: 'en', games: ['party'], name: 'Board & Card Game Enthusiasts', where: 'Birmingham', platform: 'Meetup', url: 'https://www.meetup.com/board-and-card-game-enthusiasts-birmingham/', size: [6737, 'members'] },
+  { lang: 'en', games: ['spy', 'chancellor', 'werewolf'], name: 'Sneaky Sunday Society', where: 'Seattle area (Bellevue)', platform: 'Meetup', url: 'https://www.meetup.com/sneaky_sunday/', size: [1147, 'members'] },
+  { lang: 'en', games: ['party'], name: 'Seattle Board Games', where: 'Seattle', platform: 'Meetup', url: 'https://www.meetup.com/seattle-board-games/', size: [8777, 'members'] },
+  { lang: 'en', games: ['mafia', 'werewolf'], name: 'UK Mafia Club', where: 'London', platform: 'Meetup', url: 'https://www.meetup.com/ukmafia/', size: [2443, 'members'] },
+  { lang: 'en', games: ['werewolf', 'mafia'], name: 'Manchester Werewolf Chapter', where: 'Manchester', platform: 'Meetup', url: 'https://www.meetup.com/manchester-werewolf-chapter/', size: [1006, 'members'] },
+  { lang: 'en', games: ['mafia', 'werewolf'], name: 'Dublin Mafia', where: 'Dublin', platform: 'Meetup', url: 'https://www.meetup.com/dublinmafia/', size: [2056, 'members'] },
+  { lang: 'en', games: ['mafia', 'werewolf'], name: 'Cork Mafia', where: 'Cork', platform: 'Meetup', url: 'https://www.meetup.com/cork-mafia-werewolf-meetup-group/', size: [890, 'members'] },
+  { lang: 'en', games: ['werewolf', 'mafia'], name: 'Los Angeles Werewolf Meetup Group', where: 'Los Angeles', platform: 'Meetup', url: 'https://www.meetup.com/los-angeles-werewolf-meetup-group/', size: [4288, 'members'] },
+  { lang: 'en', games: ['werewolf', 'mafia'], name: 'Werewolf Players of SF Bay Area', where: 'San Francisco Bay Area', platform: 'Meetup', url: 'https://www.meetup.com/werewolfsf/', size: [1331, 'members'] },
+  { lang: 'en', games: ['werewolf', 'mafia'], name: 'Central Texas Werewolves', where: 'San Antonio', platform: 'Meetup', url: 'https://www.meetup.com/centraltxwerewolves/', size: [621, 'members'] },
+  { lang: 'en', games: ['werewolf', 'mafia'], name: 'Pub Werewolf Sydney', where: 'Sydney', platform: 'Meetup', url: 'https://www.meetup.com/pub-werewolf-sydney/', size: [1162, 'members'] },
+  { lang: 'en', games: ['otsek'], name: 'Otsek: play in the browser', note: { en: 'our new game — phones join by code' }, url: 'https://matkavt.github.io/otsek/play/', where: 'online' },
+  // --- Deutsch ---
+  { lang: 'de', games: ['werewolf'], name: 'Werwolf Online', where: 'online', note: { de: 'Forum, Spielkalender und Wiki' }, url: 'https://werwolf-online.com/' },
+  { lang: 'de', games: ['chancellor'], name: 'Secret Hitler auf Deutsch', where: 'online', platform: 'Steam', url: 'https://steamcommunity.com/groups/secrethde', size: [142, 'members'] },
+  { lang: 'de', games: ['werewolf', 'mafia', 'spy', 'chancellor'], name: 'Berlin Social Deduction Games', where: 'Berlin', platform: 'Meetup', url: 'https://www.meetup.com/berlin-social-deduction-games/', size: [117, 'members'] },
+  { lang: 'fr', games: ['werewolf'], name: 'La Meute Paris', where: 'Paris', platform: 'Meetup', note: { fr: 'parties de loup-garou' }, url: 'https://www.meetup.com/la-meute-paris/', size: [89, 'members'] },
+  { lang: 'tr', games: ['mafia', 'werewolf', 'chancellor', 'party'], name: 'Istanbul Boardgames (Octoboards)', where: 'İstanbul', platform: 'Meetup', url: 'https://www.meetup.com/istanbul-octoboards-boardgames/', size: [864, 'members'] },
+  // --- Français ---
+  { lang: 'fr', games: ['party', 'werewolf'], name: 'Soirée jeux de société', where: 'Lille', platform: 'Meetup', url: 'https://www.meetup.com/soiree-jeux-de-societe/', size: [2462, 'members'] },
+  // --- Español ---
+  { lang: 'es', games: ['party', 'werewolf', 'chancellor'], name: 'BCN Board Games', where: 'Barcelona', platform: 'Meetup', url: 'https://www.meetup.com/barcelona-board-games/', size: [8427, 'members'] },
+];
+const MEETUP = { mafia: 'mafia', werewolf: 'werewolf', spy: 'social-deduction-games', bunker: 'social-deduction-games', chancellor: 'social-deduction-games', onenight: 'werewolf', otsek: 'social-deduction-games', party: 'board-games', all: 'social-deduction-games' };
+const APPS = [
+  { id: 'mafia', name: { ru: 'Мафия: ведущий в телефоне', en: 'Werewolf & Mafia: Party Games', de: 'Werwolf & Mafia: Partyspiele', fr: 'Loup-garou & Mafia : jeux', es: 'Hombres lobo y Mafia: juegos' },
+    text: { ru: 'Ведущий в телефоне и семь игр внутри: мафия, оборотни, шпион, бункер, тайный канцлер, одна ночь и бета «Отсека».', en: 'A narrator on your phone and seven games inside: Mafia, Werewolf, Spy, Bunker, Secret Chancellor, Swap Night and the Otsek beta.' },
+    ios: 'https://apps.apple.com/app/id6813280622', android: 'https://play.google.com/store/apps/details?id=com.matkavt.mafia' },
+  { id: 'spy', name: { ru: 'Шпион', en: 'Spy: Imposter Game', de: 'Spy: Finde den Imposter', fr: 'Espion : Jeu d’imposteur', es: 'Espía: Juego del Impostor' },
+    text: { ru: 'Найдите шпиона, пока он не понял, где вы. Играют с 2018 года, 4,8★.', en: 'Find the spy before they work out where you are. Played since 2018, rated 4.8★.' },
+    ios: 'https://apps.apple.com/app/id1436433223', android: 'https://play.google.com/store/apps/details?id=com.matkavt.spy' },
+  { id: 'bunker', name: { ru: 'Бункер: Ковчег', en: 'Bunker: Ark – Party Game', de: 'Bunker: Ark – Partyspiel' },
+    text: { ru: 'Кто попадёт в бункер? Спорьте, открывайте карты и голосуйте.', en: 'Who gets into the bunker? Argue, reveal your cards and vote.' },
+    ios: 'https://apps.apple.com/app/id6801599101', android: 'https://play.google.com/store/apps/details?id=com.matkavt.shelter' },
+  { id: 'otsek', name: { ru: 'Отсек', en: 'Otsek' },
+    text: { ru: 'Новая игра: экипаж и диверсант в отсеке. Онлайн-стол в браузере и версия для печати.', en: 'A new game: a crew and a saboteur in a sealed compartment. Play in the browser or print it.' },
+    web: 'https://matkavt.github.io/otsek/play/', print: 'https://matkavt.github.io/otsek/' },
+];
+const STORE = { ios: 'App Store', android: 'Google Play', web: { ru: 'Играть в браузере', en: 'Play in browser' }, print: { ru: 'Распечатать', en: 'Print & play' } };
+
+const pick = (obj, lang) => obj[lang] ?? obj.en ?? obj.ru;
+let lang = 'en', game = 'all';
+
+// Язык и игру можно задать ссылкой: ?lang=ru&game=spy, #ru-spy, #spy или #ru.
+// Хэш (его ставят переключатели) важнее параметров; без них — язык браузера.
+function readHash() {
+  const q = new URLSearchParams(location.search);
+  let l = (q.get('lang') || q.get('l') || '').toLowerCase();
+  let g = (q.get('game') || q.get('g') || '').toLowerCase();
+  for (const part of location.hash.replace('#', '').toLowerCase().split('-')) {
+    if (LANGS.some(([c]) => c === part)) l = part;
+    else if (GAMES[part]) g = part;
+  }
+  if (!LANGS.some(([c]) => c === l)) {
+    const nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
+    l = LANGS.some(([c]) => c === nav) ? nav : 'en';
+  }
+  lang = l;
+  game = GAMES[g] ? g : 'all';
+}
+
+function chips(el, items, current, onPick) {
+  el.textContent = '';
+  for (const [value, label] of items) {
+    const b = document.createElement('button');
+    b.className = 'chip'; b.type = 'button'; b.textContent = label;
+    b.setAttribute('aria-pressed', value === current ? 'true' : 'false');
+    b.addEventListener('click', () => onPick(value));
+    el.appendChild(b);
+  }
+}
+
+function fmt(n) { return n.toLocaleString(lang === 'ja' ? 'ja-JP' : lang); }
+
+function render() {
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  for (const id of ['k', 't', 'l']) document.getElementById(id).textContent = u[id];
+  document.getElementById('langLabel').textContent = u.lang;
+  document.getElementById('gameLabel').textContent = u.game;
+  chips(document.getElementById('langs'), LANGS, lang, (v) => { lang = v; go(); });
+  chips(document.getElementById('games'), Object.keys(GAMES).map((g) => [g, pick(GAMES[g], lang)]), game, (v) => { game = v; go(); });
+
+  const box = document.getElementById('results');
+  box.textContent = '';
+  const list = C.filter((c) => c.lang === lang && (game === 'all' || c.games.includes(game)));
+  if (!list.length) {
+    const d = document.createElement('div'); d.className = 'empty';
+    d.append(u.empty + ' ');
+    const a = document.createElement('a');
+    a.href = 'https://www.meetup.com/topics/' + MEETUP[game] + '/'; a.textContent = u.near; a.target = '_blank'; a.rel = 'noopener';
+    d.append(a);
+    box.appendChild(d);
+  }
+  const online = list.filter((c) => c.where === 'online');
+  const live = list.filter((c) => c.where !== 'online');
+  for (const [title, part] of [[u.online, online], [u.live, live]]) {
+    if (!part.length) continue;
+    const h = document.createElement('div'); h.className = 'group'; h.textContent = title; box.appendChild(h);
+    for (const c of part) {
+      const a = document.createElement('a'); a.className = 'card'; a.href = c.url; a.target = '_blank'; a.rel = 'noopener';
+      const b = document.createElement('b'); b.textContent = c.name; a.appendChild(b);
+      const meta = [];
+      if (c.where !== 'online') meta.push(c.where);
+      if (c.platform) meta.push(c.platform);
+      if (c.size) meta.push(fmt(c.size[0]) + ' ' + u[c.size[1]]);
+      if (c.note) meta.push(pick(c.note, lang));
+      if (meta.length) { const m = document.createElement('div'); m.className = 'meta'; m.textContent = meta.join(' · '); a.appendChild(m); }
+      const gs = document.createElement('div'); gs.className = 'games';
+      for (const g of c.games) { const s = document.createElement('span'); s.textContent = pick(GAMES[g], lang); gs.appendChild(s); }
+      a.appendChild(gs);
+      box.appendChild(a);
+    }
+  }
+
+  document.getElementById('appsTitle').textContent = u.apps;
+  const apps = document.getElementById('apps'); apps.textContent = '';
+  for (const app of APPS) {
+    const d = document.createElement('div'); d.className = 'app';
+    const h = document.createElement('h3'); h.textContent = pick(app.name, lang); d.appendChild(h);
+    const p = document.createElement('p'); p.textContent = pick(app.text, lang); d.appendChild(p);
+    const s = document.createElement('div'); s.className = 'stores';
+    for (const k of ['ios', 'android', 'web', 'print']) {
+      if (!app[k]) continue;
+      const a = document.createElement('a'); a.href = app[k]; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = typeof STORE[k] === 'string' ? STORE[k] : pick(STORE[k], lang);
+      s.appendChild(a);
+    }
+    d.appendChild(s); apps.appendChild(d);
+  }
+
+  const f = document.getElementById('foot'); f.textContent = u.foot;
+  const mail = document.createElement('a'); mail.href = 'mailto:matkavt@gmail.com'; mail.textContent = 'matkavt@gmail.com';
+  f.appendChild(mail);
+}
+
+function go() {
+  const h = '#' + lang + (game === 'all' ? '' : '-' + game);
+  if (location.hash !== h) history.replaceState(null, '', h);
+  render();
+}
+
+readHash();
+render();
+window.addEventListener('hashchange', () => { readHash(); render(); });
+</script>
+</body>
+</html>

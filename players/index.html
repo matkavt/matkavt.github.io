@@ -73,29 +73,31 @@
 // Новые — по письму организаторов.
 const LANGS = [
   ['ru', 'Русский'], ['en', 'English'], ['es', 'Español'], ['pt', 'Português'], ['fr', 'Français'],
-  ['de', 'Deutsch'], ['it', 'Italiano'], ['tr', 'Türkçe'], ['ja', '日本語'],
+  ['de', 'Deutsch'], ['it', 'Italiano'], ['tr', 'Türkçe'], ['ja', '日本語'], ['uk', 'Українська'], ['pl', 'Polski'],
 ];
 const GAMES = {
-  all:      { ru: 'Все игры', en: 'All games', es: 'Todos', pt: 'Todos', fr: 'Tous', de: 'Alle', it: 'Tutti', tr: 'Hepsi', ja: 'すべて' },
-  mafia:    { ru: 'Мафия', en: 'Mafia', es: 'Mafia', pt: 'Máfia', fr: 'Mafia', de: 'Mafia', it: 'Mafia', tr: 'Mafya', ja: 'マフィア' },
-  werewolf: { ru: 'Оборотни', en: 'Werewolf', es: 'Hombres lobo', pt: 'Lobisomem', fr: 'Loups-garous', de: 'Werwölfe', it: 'Lupi mannari', tr: 'Kurt Adamlar', ja: '人狼' },
-  spy:      { ru: 'Шпион', en: 'Spy', es: 'Espía', pt: 'Espião', fr: 'Espion', de: 'Spion', it: 'Spia', tr: 'Casus', ja: 'スパイ' },
-  bunker:   { ru: 'Бункер', en: 'Bunker', es: 'Búnker', pt: 'Bunker', fr: 'Bunker', de: 'Bunker', it: 'Bunker', tr: 'Sığınak', ja: 'バンカー' },
-  chancellor: { ru: 'Тайный канцлер', en: 'Secret Chancellor', es: 'Canciller secreto', pt: 'Chanceler secreto', fr: 'Chancelier secret', de: 'Geheimer Kanzler', it: 'Cancelliere segreto', tr: 'Gizli Şansölye', ja: '秘密の宰相' },
-  onenight: { ru: 'Одна ночь', en: 'Swap Night', es: 'Una noche', pt: 'Uma noite', fr: 'Une nuit', de: 'Eine Nacht', it: 'Una notte', tr: 'Tek gece', ja: '一夜' },
-  otsek:    { ru: 'Отсек', en: 'Otsek', es: 'Otsek', pt: 'Otsek', fr: 'Otsek', de: 'Otsek', it: 'Otsek', tr: 'Otsek', ja: 'Otsek' },
-  party:    { ru: 'Настолки', en: 'Board games', es: 'Juegos de mesa', pt: 'Jogos de tabuleiro', fr: 'Jeux de société', de: 'Brettspiele', it: 'Giochi da tavolo', tr: 'Kutu oyunları', ja: 'ボードゲーム' },
+  all:      { ru: 'Все игры', en: 'All games', es: 'Todos', pt: 'Todos', fr: 'Tous', de: 'Alle', it: 'Tutti', tr: 'Hepsi', ja: 'すべて', uk: 'Усі ігри', pl: 'Wszystkie' },
+  mafia:    { ru: 'Мафия', en: 'Mafia', es: 'Mafia', pt: 'Máfia', fr: 'Mafia', de: 'Mafia', it: 'Mafia', tr: 'Mafya', ja: 'マフィア', uk: 'Мафія', pl: 'Mafia' },
+  werewolf: { ru: 'Оборотни', en: 'Werewolf', es: 'Hombres lobo', pt: 'Lobisomem', fr: 'Loups-garous', de: 'Werwölfe', it: 'Lupi mannari', tr: 'Kurt Adamlar', ja: '人狼', uk: 'Перевертні', pl: 'Wilkołaki' },
+  spy:      { ru: 'Шпион', en: 'Spy', es: 'Espía', pt: 'Espião', fr: 'Espion', de: 'Spion', it: 'Spia', tr: 'Casus', ja: 'スパイ', uk: 'Шпигун', pl: 'Szpieg' },
+  bunker:   { ru: 'Бункер', en: 'Bunker', es: 'Búnker', pt: 'Bunker', fr: 'Bunker', de: 'Bunker', it: 'Bunker', tr: 'Sığınak', ja: 'バンカー', uk: 'Бункер', pl: 'Bunker' },
+  chancellor: { ru: 'Тайный канцлер', en: 'Secret Chancellor', es: 'Canciller secreto', pt: 'Chanceler secreto', fr: 'Chancelier secret', de: 'Geheimer Kanzler', it: 'Cancelliere segreto', tr: 'Gizli Şansölye', ja: '秘密の宰相', uk: 'Таємний канцлер', pl: 'Tajny kanclerz' },
+  onenight: { ru: 'Одна ночь', en: 'Swap Night', es: 'Una noche', pt: 'Uma noite', fr: 'Une nuit', de: 'Eine Nacht', it: 'Una notte', tr: 'Tek gece', ja: '一夜', uk: 'Одна ніч', pl: 'Jedna noc' },
+  otsek:    { ru: 'Отсек', en: 'Otsek', es: 'Otsek', pt: 'Otsek', fr: 'Otsek', de: 'Otsek', it: 'Otsek', tr: 'Otsek', ja: 'Otsek', uk: 'Отсек', pl: 'Otsek' },
+  party:    { ru: 'Настолки', en: 'Board games', es: 'Juegos de mesa', pt: 'Jogos de tabuleiro', fr: 'Jeux de société', de: 'Brettspiele', it: 'Giochi da tavolo', tr: 'Kutu oyunları', ja: 'ボードゲーム', uk: 'Настільні ігри', pl: 'Planszówki' },
 };
 const UI = {
-  ru: { k: 'Игры для компании', t: 'Где найти игроков', l: 'Клубы и сообщества, где собираются играть. Их ведут сами организаторы — мы только собрали ссылки. Приложение можно взять с собой: оно раздаст роли и проведёт ночь.', lang: 'Язык', game: 'Игра', online: 'Онлайн', live: 'Вживую', members: 'участников', subs: 'подписчиков', apps: 'Наши игры', empty: 'Для этого языка и игры пока ничего не нашли. Поищите группы рядом:', near: 'группы рядом на Meetup', foot: 'Ведёте клуб или сообщество и хотите сюда? Нашли устаревшую ссылку? Напишите: ' },
-  en: { k: 'Party games', t: 'Find people to play with', l: 'Clubs and groups where people meet to play. They are run by their own organisers — we only collected the links. Bring the app along: it deals the roles and runs the night.', lang: 'Language', game: 'Game', online: 'Online', live: 'In person', members: 'members', subs: 'subscribers', apps: 'Our games', empty: 'Nothing found for this language and game yet. Look for groups near you:', near: 'groups near you on Meetup', foot: 'Run a club or group and want to be listed? Found a dead link? Write to ' },
-  es: { k: 'Juegos para grupos', t: 'Dónde encontrar jugadores', l: 'Clubes y grupos donde la gente se reúne a jugar. Los llevan sus organizadores; nosotros solo reunimos los enlaces.', lang: 'Idioma', game: 'Juego', online: 'En línea', live: 'En persona', members: 'miembros', subs: 'suscriptores', apps: 'Nuestros juegos', empty: 'Aún no encontramos nada para este idioma y juego. Busca grupos cerca de ti:', near: 'grupos cerca en Meetup', foot: '¿Organizas un club o grupo y quieres aparecer aquí? Escríbenos: ' },
-  pt: { k: 'Jogos para grupos', t: 'Onde encontrar jogadores', l: 'Clubes e grupos onde as pessoas se reúnem para jogar. Quem cuida deles são os organizadores; nós só reunimos os links.', lang: 'Idioma', game: 'Jogo', online: 'Online', live: 'Presencial', members: 'membros', subs: 'inscritos', apps: 'Nossos jogos', empty: 'Ainda não achamos nada para este idioma e jogo. Procure grupos perto de você:', near: 'grupos perto no Meetup', foot: 'Organiza um clube ou grupo e quer aparecer aqui? Escreva para ' },
-  fr: { k: 'Jeux d’ambiance', t: 'Où trouver des joueurs', l: 'Clubs et groupes où l’on se retrouve pour jouer. Ils sont animés par leurs organisateurs — nous avons seulement réuni les liens.', lang: 'Langue', game: 'Jeu', online: 'En ligne', live: 'En vrai', members: 'membres', subs: 'abonnés', apps: 'Nos jeux', empty: 'Rien trouvé pour cette langue et ce jeu pour l’instant. Cherchez des groupes près de chez vous :', near: 'groupes proches sur Meetup', foot: 'Vous animez un club ou un groupe et voulez apparaître ici ? Écrivez à ' },
-  de: { k: 'Partyspiele', t: 'Mitspieler finden', l: 'Clubs und Gruppen, in denen man sich zum Spielen trifft. Sie werden von ihren Organisatoren betrieben — wir haben nur die Links gesammelt.', lang: 'Sprache', game: 'Spiel', online: 'Online', live: 'Vor Ort', members: 'Mitglieder', subs: 'Abonnenten', apps: 'Unsere Spiele', empty: 'Für diese Sprache und dieses Spiel haben wir noch nichts gefunden. Gruppen in deiner Nähe:', near: 'Gruppen in der Nähe auf Meetup', foot: 'Du leitest einen Club oder eine Gruppe und möchtest hier stehen? Schreib an ' },
-  it: { k: 'Giochi di gruppo', t: 'Dove trovare giocatori', l: 'Club e gruppi dove ci si ritrova a giocare. Li gestiscono i loro organizzatori: noi abbiamo solo raccolto i link.', lang: 'Lingua', game: 'Gioco', online: 'Online', live: 'Dal vivo', members: 'membri', subs: 'iscritti', apps: 'I nostri giochi', empty: 'Per questa lingua e questo gioco non abbiamo ancora trovato nulla. Cerca gruppi vicino a te:', near: 'gruppi vicini su Meetup', foot: 'Gestisci un club o un gruppo e vuoi comparire qui? Scrivi a ' },
-  tr: { k: 'Grup oyunları', t: 'Oyuncu nerede bulunur', l: 'İnsanların oynamak için buluştuğu kulüpler ve gruplar. Onları kendi organizatörleri yönetir; biz yalnızca bağlantıları topladık.', lang: 'Dil', game: 'Oyun', online: 'Çevrim içi', live: 'Yüz yüze', members: 'üye', subs: 'abone', apps: 'Oyunlarımız', empty: 'Bu dil ve oyun için henüz bir şey bulamadık. Yakınındaki grupları ara:', near: 'Meetup’ta yakındaki gruplar', foot: 'Bir kulüp ya da grup mu yönetiyorsun, burada yer almak ister misin? Yaz: ' },
-  ja: { k: 'パーティーゲーム', t: '一緒に遊ぶ仲間を探す', l: '人が集まって遊ぶクラブやグループ。運営はそれぞれの主催者で、私たちはリンクを集めただけです。', lang: '言語', game: 'ゲーム', online: 'オンライン', live: '対面', members: 'メンバー', subs: '登録者', apps: '私たちのゲーム', empty: 'この言語とゲームではまだ見つかっていません。近くのグループを探す：', near: 'Meetupで近くのグループ', foot: 'クラブやグループを運営していて掲載を希望する方は、こちらへ：' },
+  ru: { k: 'Игры для компании', t: 'Где найти игроков', l: 'Клубы и сообщества, где собираются играть. Их ведут сами организаторы — мы только собрали ссылки. Приложение можно взять с собой: оно раздаст роли и проведёт ночь.', lang: 'Язык', game: 'Игра', online: 'Онлайн', live: 'Вживую', members: 'участников', subs: 'подписчиков', apps: 'Наши игры', empty: 'Для этого языка и игры пока ничего не нашли. Поищите группы рядом:', near: 'группы рядом на Meetup', other: 'По этой игре сообществ пока нет — вот где на этом языке играют в другие игры для компании:', foot: 'Ведёте клуб или сообщество и хотите сюда? Нашли устаревшую ссылку? Напишите: ' },
+  en: { k: 'Party games', t: 'Find people to play with', l: 'Clubs and groups where people meet to play. They are run by their own organisers — we only collected the links. Bring the app along: it deals the roles and runs the night.', lang: 'Language', game: 'Game', online: 'Online', live: 'In person', members: 'members', subs: 'subscribers', apps: 'Our games', empty: 'Nothing found for this language and game yet. Look for groups near you:', near: 'groups near you on Meetup', other: 'No groups for this game yet — here is where people play other party games in this language:', foot: 'Run a club or group and want to be listed? Found a dead link? Write to ' },
+  es: { k: 'Juegos para grupos', t: 'Dónde encontrar jugadores', l: 'Clubes y grupos donde la gente se reúne a jugar. Los llevan sus organizadores; nosotros solo reunimos los enlaces.', lang: 'Idioma', game: 'Juego', online: 'En línea', live: 'En persona', members: 'miembros', subs: 'suscriptores', apps: 'Nuestros juegos', empty: 'Aún no encontramos nada para este idioma y juego. Busca grupos cerca de ti:', near: 'grupos cerca en Meetup', other: 'Aún no hay grupos de este juego; aquí se juega a otros juegos de grupo en este idioma:', foot: '¿Organizas un club o grupo y quieres aparecer aquí? Escríbenos: ' },
+  pt: { k: 'Jogos para grupos', t: 'Onde encontrar jogadores', l: 'Clubes e grupos onde as pessoas se reúnem para jogar. Quem cuida deles são os organizadores; nós só reunimos os links.', lang: 'Idioma', game: 'Jogo', online: 'Online', live: 'Presencial', members: 'membros', subs: 'inscritos', apps: 'Nossos jogos', empty: 'Ainda não achamos nada para este idioma e jogo. Procure grupos perto de você:', near: 'grupos perto no Meetup', other: 'Ainda não há grupos deste jogo — veja onde se jogam outros jogos de grupo neste idioma:', foot: 'Organiza um clube ou grupo e quer aparecer aqui? Escreva para ' },
+  fr: { k: 'Jeux d’ambiance', t: 'Où trouver des joueurs', l: 'Clubs et groupes où l’on se retrouve pour jouer. Ils sont animés par leurs organisateurs — nous avons seulement réuni les liens.', lang: 'Langue', game: 'Jeu', online: 'En ligne', live: 'En vrai', members: 'membres', subs: 'abonnés', apps: 'Nos jeux', empty: 'Rien trouvé pour cette langue et ce jeu pour l’instant. Cherchez des groupes près de chez vous :', near: 'groupes proches sur Meetup', other: 'Pas encore de groupe pour ce jeu — voici où l’on joue à d’autres jeux d’ambiance dans cette langue :', foot: 'Vous animez un club ou un groupe et voulez apparaître ici ? Écrivez à ' },
+  de: { k: 'Partyspiele', t: 'Mitspieler finden', l: 'Clubs und Gruppen, in denen man sich zum Spielen trifft. Sie werden von ihren Organisatoren betrieben — wir haben nur die Links gesammelt.', lang: 'Sprache', game: 'Spiel', online: 'Online', live: 'Vor Ort', members: 'Mitglieder', subs: 'Abonnenten', apps: 'Unsere Spiele', empty: 'Für diese Sprache und dieses Spiel haben wir noch nichts gefunden. Gruppen in deiner Nähe:', near: 'Gruppen in der Nähe auf Meetup', other: 'Für dieses Spiel gibt es noch keine Gruppen — hier wird in dieser Sprache anderes gespielt:', foot: 'Du leitest einen Club oder eine Gruppe und möchtest hier stehen? Schreib an ' },
+  it: { k: 'Giochi di gruppo', t: 'Dove trovare giocatori', l: 'Club e gruppi dove ci si ritrova a giocare. Li gestiscono i loro organizzatori: noi abbiamo solo raccolto i link.', lang: 'Lingua', game: 'Gioco', online: 'Online', live: 'Dal vivo', members: 'membri', subs: 'iscritti', apps: 'I nostri giochi', empty: 'Per questa lingua e questo gioco non abbiamo ancora trovato nulla. Cerca gruppi vicino a te:', near: 'gruppi vicini su Meetup', other: 'Per questo gioco non ci sono ancora gruppi: ecco dove si gioca ad altri giochi di gruppo in questa lingua:', foot: 'Gestisci un club o un gruppo e vuoi comparire qui? Scrivi a ' },
+  tr: { k: 'Grup oyunları', t: 'Oyuncu nerede bulunur', l: 'İnsanların oynamak için buluştuğu kulüpler ve gruplar. Onları kendi organizatörleri yönetir; biz yalnızca bağlantıları topladık.', lang: 'Dil', game: 'Oyun', online: 'Çevrim içi', live: 'Yüz yüze', members: 'üye', subs: 'abone', apps: 'Oyunlarımız', empty: 'Bu dil ve oyun için henüz bir şey bulamadık. Yakınındaki grupları ara:', near: 'Meetup’ta yakındaki gruplar', other: 'Bu oyun için henüz grup yok — bu dilde başka grup oyunlarının oynandığı yerler:', foot: 'Bir kulüp ya da grup mu yönetiyorsun, burada yer almak ister misin? Yaz: ' },
+  ja: { k: 'パーティーゲーム', t: '一緒に遊ぶ仲間を探す', l: '人が集まって遊ぶクラブやグループ。運営はそれぞれの主催者で、私たちはリンクを集めただけです。', lang: '言語', game: 'ゲーム', online: 'オンライン', live: '対面', members: 'メンバー', subs: '登録者', apps: '私たちのゲーム', empty: 'この言語とゲームではまだ見つかっていません。近くのグループを探す：', near: 'Meetupで近くのグループ', other: 'このゲームのグループはまだありません。この言語で他のパーティーゲームを遊んでいる場所：', foot: 'クラブやグループを運営していて掲載を希望する方は、こちらへ：' },
+  uk: { k: 'Ігри для компанії', t: 'Де знайти гравців', l: 'Клуби та спільноти, де збираються грати. Їх ведуть самі організатори — ми лише зібрали посилання. Застосунок можна взяти з собою: він роздасть ролі й проведе ніч.', lang: 'Мова', game: 'Гра', online: 'Онлайн', live: 'Наживо', members: 'учасників', subs: 'підписників', apps: 'Наші ігри', empty: 'Для цієї мови та гри поки нічого не знайшли. Пошукайте групи поруч:', near: 'групи поруч на Meetup', other: 'Для цієї гри спільнот поки немає — ось де цією мовою грають в інші ігри для компанії:', foot: 'Ведете клуб чи спільноту й хочете сюди? Знайшли застаріле посилання? Напишіть: ' },
+  pl: { k: 'Gry imprezowe', t: 'Gdzie znaleźć graczy', l: 'Kluby i społeczności, w których ludzie spotykają się, żeby grać. Prowadzą je ich organizatorzy — my tylko zebraliśmy linki. Weź aplikację ze sobą: rozda role i poprowadzi noc.', lang: 'Język', game: 'Gra', online: 'Online', live: 'Na żywo', members: 'członków', subs: 'subskrybentów', apps: 'Nasze gry', empty: 'Dla tego języka i gry nic jeszcze nie znaleźliśmy. Poszukaj grup w pobliżu:', near: 'grupy w pobliżu na Meetup', other: 'Dla tej gry nie ma jeszcze społeczności — oto gdzie w tym języku gra się w inne gry imprezowe:', foot: 'Prowadzisz klub lub społeczność i chcesz się tu znaleźć? Napisz: ' },
 };
 // where: 'online' или город; size: [число, 'members'|'subs']
 const C = [
@@ -120,6 +122,60 @@ const C = [
   { lang: 'ru', games: ['mafia'], name: 'Маска 2.0', where: 'Израиль', platform: 'Telegram', url: 'https://t.me/ministryofmafia', size: [299, 'subs'] },
   { lang: 'ru', games: ['party', 'spy', 'bunker'], name: 'Мосигра', where: 'online', platform: 'Telegram', note: { ru: 'игротеки в магазинах по всей стране' }, url: 'https://t.me/mosigra', size: [16600, 'subs'] },
   { lang: 'ru', games: ['party'], name: 'Клубы магазинов Hobby Games', where: 'online', platform: 'ВКонтакте', note: { ru: 'список клубов по городам' }, url: 'https://vk.com/@hobby_games-kluby-magazinov-hobby-games' },
+  { lang: 'ru', games: ['mafia'], name: 'Маф-клуб Синдикат', where: 'Москва', platform: 'Telegram', url: 'https://t.me/mafsyndicate', size: [991, 'subs'] },
+  { lang: 'ru', games: ['mafia'], name: 'Ne_Secta', where: 'Москва', platform: 'Telegram', url: 'https://t.me/sovsem_ne_sekta', size: [1140, 'subs'] },
+  { lang: 'ru', games: ['mafia'], name: 'The Collar’s (Воротнички)', where: 'Москва', platform: 'Telegram', url: 'https://t.me/thecollars', size: [340, 'subs'] },
+  { lang: 'ru', games: ['mafia'], name: 'Mafia Show Moscow', where: 'Москва', platform: 'Telegram', url: 'https://t.me/MafiaShowMoscow', size: [273, 'subs'] },
+  { lang: 'ru', games: ['mafia'], name: 'Mafia by Danay', where: 'Москва', platform: 'Telegram', url: 'https://t.me/Board_Games_by_Danay', size: [225, 'subs'] },
+  { lang: 'ru', games: ['mafia'], name: 'INTELLECTA', where: 'Москва', platform: 'Telegram', url: 'https://t.me/Intellectaclub', size: [199, 'subs'] },
+  { lang: 'ru', games: ['mafia'], name: 'Полемика СПб', where: 'Санкт-Петербург', platform: 'Telegram', url: 'https://t.me/polemica_spb', size: [765, 'subs'] },
+  { lang: 'ru', games: ['mafia'], name: 'Neuro Mafia', where: 'Санкт-Петербург', platform: 'Telegram', url: 'https://t.me/neuro_mafia_chanel', size: [43, 'subs'] },
+  { lang: 'ru', games: ['mafia'], name: 'Ebb Club', where: 'Новосибирск', platform: 'Telegram', url: 'https://t.me/ebbclub', size: [1210, 'subs'] },
+  { lang: 'ru', games: ['mafia'], name: 'Мафия Инкогнито', where: 'Сочи', platform: 'Telegram', url: 'https://t.me/mafiavsochi', size: [501, 'subs'] },
+  { lang: 'ru', games: ['mafia'], name: 'Мафия Алиби', where: 'Ростов-на-Дону', platform: 'Telegram', url: 'https://t.me/alibi_rostov', size: [67, 'subs'] },
+  { lang: 'ru', games: ['mafia'], name: 'Мафия Эклипс', where: 'Ярославль', platform: 'Telegram', url: 'https://t.me/mafia_ecliptica', size: [127, 'subs'] },
+  { lang: 'ru', games: ['mafia'], name: 'MafiaFalls (мафия с падающими стульями)', where: 'Тула', platform: 'Telegram', url: 'https://t.me/mafiastul', size: [368, 'subs'] },
+  { lang: 'ru', games: ['mafia'], name: 'BALAMUT MAFIA', where: 'Краснодар', platform: 'Telegram', url: 'https://t.me/krdbalamutmafia', size: [108, 'subs'] },
+  { lang: 'ru', games: ['mafia'], name: 'Мафия Sindikat', where: 'Геленджик', platform: 'Telegram', url: 'https://t.me/maf_sindikat', size: [143, 'subs'] },
+  { lang: 'ru', games: ['mafia'], name: 'PizzaMafian', where: 'Нижний Новгород', platform: 'Telegram', url: 'https://t.me/pizzationmafian', size: [59, 'subs'] },
+  { lang: 'ru', games: ['mafia'], name: 'Мафия Афиша Минск', where: 'Минск', platform: 'Telegram', url: 'https://t.me/mafia_meets', size: [2580, 'subs'] },
+  { lang: 'ru', games: ['mafia'], name: 'MafiaHub', where: 'Минск', platform: 'Telegram', url: 'https://t.me/mafiahub_minsk', size: [1000, 'subs'] },
+  { lang: 'ru', games: ['mafia'], name: 'NEFT', where: 'Минск', platform: 'Telegram', url: 'https://t.me/mafneft', size: [680, 'subs'] },
+  { lang: 'ru', games: ['mafia'], name: 'Крёстный отец', where: 'Минск', platform: 'Telegram', url: 'https://t.me/mafiaminsk', size: [314, 'subs'] },
+  { lang: 'ru', games: ['mafia'], name: 'Mafia Vero', where: 'Минск', platform: 'Telegram', url: 'https://t.me/afishaminskmafia', size: [197, 'subs'] },
+  { lang: 'ru', games: ['mafia'], name: 'Мафия БАЛАГАН', where: 'Воронеж', url: 'https://mafiavoronezh.ru/' },
+  { lang: 'ru', games: ['mafia'], name: 'Маф-клуб SHOWTIME', where: 'Воронеж', platform: 'mafia.game', url: 'https://mafia.game/voronezh/showtime-voronezh' },
+  { lang: 'ru', games: ['mafia'], name: 'Мафия в городе N', where: 'Новосибирск', url: 'https://mafia54.ru/' },
+  { lang: 'ru', games: ['mafia'], name: 'Мафия для переговорщиков', where: 'Самара', platform: 'mafia.game', url: 'https://mafia.game/samara/mafiya-dlya-peregovorshchikov' },
+  { lang: 'ru', games: ['mafia'], name: 'Al Capone', where: 'Самара', platform: 'mafia.game', url: 'https://mafia.game/samara/al-capone-samara' },
+  { lang: 'ru', games: ['mafia'], name: 'Мафия-Ростов', where: 'Ростов-на-Дону', url: 'https://mafiarnd.ru/' },
+  { lang: 'ru', games: ['mafia'], name: 'Red Tiger Mafia', where: 'Ростов-на-Дону', platform: 'mafia.game', url: 'https://mafia.game/rostov-on-don/red-tiger-house' },
+  { lang: 'ru', games: ['mafia'], name: 'SHOWTIME', where: 'Пермь', platform: 'mafia.game', url: 'https://mafia.game/perm/showtime-perm' },
+  { lang: 'ru', games: ['mafia'], name: 'Студенческий клуб мафии', where: 'Пермь', platform: 'mafia.game', url: 'https://mafia.game/perm/studenchesliy-club-mafii-perm' },
+  { lang: 'ru', games: ['mafia'], name: 'Легион', where: 'Уфа', platform: 'mafia.game', url: 'https://mafia.game/ufa/legion-ufa' },
+  { lang: 'ru', games: ['mafia'], name: 'Credo Mafia Club', where: 'Омск', platform: 'mafia.game', url: 'https://mafia.game/omsk/credo-mafia-club' },
+  { lang: 'ru', games: ['mafia'], name: 'Mafioso', where: 'Волгоград', platform: 'mafia.game', url: 'https://mafia.game/volgograd/mafioso' },
+  { lang: 'ru', games: ['mafia'], name: 'Лампа Геймз', where: 'Саратов', url: 'https://lampa-games.ru/?city=saratov' },
+  { lang: 'ru', games: ['mafia'], name: 'Blacklist', where: 'Тюмень', platform: 'mafia.game', url: 'https://mafia.game/tumen/blacklist' },
+  { lang: 'ru', games: ['mafia'], name: 'INSIDE', where: 'Иркутск', platform: 'mafia.game', url: 'https://mafia.game/irkutsk/club-mafii-inside' },
+  { lang: 'ru', games: ['mafia'], name: 'Syndicate', where: 'Владивосток', platform: 'mafia.game', url: 'https://mafia.game/vladivostok/syndicate-vladivostok' },
+  { lang: 'ru', games: ['mafia'], name: 'Баба Яга', where: 'Калининград', platform: 'mafia.game', url: 'https://mafia.game/kaliningrad/baba-yaga-kaliningrad' },
+  { lang: 'ru', games: ['mafia'], name: 'YarMafia Club', where: 'Ярославль', url: 'https://yar-mafia.ru/' },
+  { lang: 'ru', games: ['mafia'], name: 'ROSSONERI', where: 'Белгород', platform: 'mafia.game', url: 'https://mafia.game/belgorod/rossoneri' },
+  { lang: 'uk', games: ['mafia'], name: 'Mafia Kyiv Podol', where: 'Київ', platform: 'Mafia World Game', url: 'https://mafia-game.club/en/Club/ClubEvents?clubId=1288' },
+  { lang: 'uk', games: ['mafia'], name: 'Мафія на Софії', where: 'Київ', platform: 'Mafia World Game', url: 'https://mafia-game.club/en/Club/ClubEvents?clubId=1308' },
+  { lang: 'uk', games: ['mafia'], name: 'Mafia Rusanivka', where: 'Київ', platform: 'Mafia World Game', url: 'https://mafia-game.club/en/Club/ClubEvents?clubId=1291' },
+  { lang: 'uk', games: ['mafia'], name: 'Mafia BUCHA', where: 'Буча', platform: 'Mafia World Game', url: 'https://mafia-game.club/en/Club/ClubEvents?clubId=1290' },
+  { lang: 'uk', games: ['mafia'], name: 'Secret Mafia 1329', where: 'Київ', url: 'https://www.secretmafia1329.com/' },
+  { lang: 'uk', games: ['mafia'], name: 'Mafia Saltivka', where: 'Харків', platform: 'Mafia World Game', url: 'https://mafia-game.club/en/Club/ClubEvents?clubId=1310' },
+  { lang: 'uk', games: ['mafia'], name: 'Mafia Dnipro Game', where: 'Дніпро', platform: 'Mafia World Game', url: 'https://mafia-game.club/en/Club/ClubEvents?clubId=1293' },
+  { lang: 'uk', games: ['mafia'], name: 'Mafia Ivano-Frankivsk', where: 'Івано-Франківськ', platform: 'Mafia World Game', url: 'https://mafia-game.club/en/Club/ClubEvents?clubId=1307' },
+  { lang: 'uk', games: ['mafia'], name: 'Poltava Cartel', where: 'Полтава', platform: 'Mafia World Game', url: 'https://mafia-game.club/en/Club/ClubEvents?clubId=1302' },
+  { lang: 'uk', games: ['mafia'], name: 'Mafia Rivne', where: 'Рівне', platform: 'Mafia World Game', url: 'https://mafia-game.club/en/Club/ClubEvents?clubId=1295' },
+  { lang: 'uk', games: ['mafia'], name: 'Sherlock', where: 'Кременчук', platform: 'Mafia World Game', url: 'https://mafia-game.club/en/Club/ClubEvents?clubId=1294' },
+  { lang: 'uk', games: ['mafia'], name: 'Мафія Львів', where: 'Львів', platform: 'Telegram', url: 'https://t.me/mafia_lviv_game', size: [179, 'subs'] },
+  { lang: 'uk', games: ['mafia'], name: 'It’s Mafia Lviv', where: 'Львів', platform: 'Telegram', url: 'https://t.me/itsmafialviv', size: [132, 'subs'] },
+  { lang: 'pl', games: ['mafia'], name: 'Mafia Kraków', where: 'Kraków', platform: 'Mafia World Game', note: { pl: 'gry po rosyjsku i angielsku' }, url: 'https://mafia-game.club/en/Club/ClubEvents?clubId=1228' },
   { lang: 'ru', games: ['otsek'], name: 'Отсек: онлайн-стол', note: { ru: 'новая игра — сыграть в браузере с телефонов' }, url: 'https://matkavt.github.io/otsek/play/', where: 'online' },
   // --- English ---
   { lang: 'en', games: ['party', 'mafia', 'werewolf'], name: 'Get Gaming Online', where: 'online', platform: 'Meetup', url: 'https://www.meetup.com/get-gaming-online/', size: [5430, 'members'] },
@@ -181,19 +237,19 @@ const C = [
 const MEETUP = { mafia: 'mafia', werewolf: 'werewolf', spy: 'social-deduction-games', bunker: 'social-deduction-games', chancellor: 'social-deduction-games', onenight: 'werewolf', otsek: 'social-deduction-games', party: 'board-games', all: 'social-deduction-games' };
 const APPS = [
   { id: 'mafia', name: { ru: 'Мафия: ведущий в телефоне', en: 'Werewolf & Mafia: Party Games', de: 'Werwolf & Mafia: Partyspiele', fr: 'Loup-garou & Mafia : jeux', es: 'Hombres lobo y Mafia: juegos' },
-    text: { ru: 'Ведущий в телефоне и семь игр внутри: мафия, оборотни, шпион, бункер, тайный канцлер, одна ночь и бета «Отсека».', en: 'A narrator on your phone and seven games inside: Mafia, Werewolf, Spy, Bunker, Secret Chancellor, Swap Night and the Otsek beta.' },
+    text: { uk: 'Ведучий у телефоні та сім ігор усередині: мафія, перевертні, шпигун, бункер, таємний канцлер, одна ніч і бета «Отсека».', pl: 'Narrator w telefonie i siedem gier w środku: mafia, wilkołaki, szpieg, bunker, tajny kanclerz, jedna noc i beta Otseka.', ru: 'Ведущий в телефоне и семь игр внутри: мафия, оборотни, шпион, бункер, тайный канцлер, одна ночь и бета «Отсека».', en: 'A narrator on your phone and seven games inside: Mafia, Werewolf, Spy, Bunker, Secret Chancellor, Swap Night and the Otsek beta.' },
     ios: 'https://apps.apple.com/app/id6813280622', android: 'https://play.google.com/store/apps/details?id=com.matkavt.mafia' },
-  { id: 'spy', name: { ru: 'Шпион', en: 'Spy: Imposter Game', de: 'Spy: Finde den Imposter', fr: 'Espion : Jeu d’imposteur', es: 'Espía: Juego del Impostor' },
-    text: { ru: 'Найдите шпиона, пока он не понял, где вы. Играют с 2018 года, 4,8★.', en: 'Find the spy before they work out where you are. Played since 2018, rated 4.8★.' },
+  { id: 'spy', name: { ru: 'Шпион', uk: 'Шпигун', pl: 'Szpieg: gra w impostora', en: 'Spy: Imposter Game', de: 'Spy: Finde den Imposter', fr: 'Espion : Jeu d’imposteur', es: 'Espía: Juego del Impostor' },
+    text: { ru: 'Найдите шпиона, пока он не понял, где вы. Играют с 2018 года, 4,8★.', uk: 'Знайдіть шпигуна, поки він не зрозумів, де ви. Грають з 2018 року, 4,8★.', pl: 'Znajdźcie szpiega, zanim odgadnie, gdzie jesteście. Od 2018 roku, 4,8★.', en: 'Find the spy before they work out where you are. Played since 2018, rated 4.8★.' },
     ios: 'https://apps.apple.com/app/id1436433223', android: 'https://play.google.com/store/apps/details?id=com.matkavt.spy' },
-  { id: 'bunker', name: { ru: 'Бункер: Ковчег', en: 'Bunker: Ark – Party Game', de: 'Bunker: Ark – Partyspiel' },
-    text: { ru: 'Кто попадёт в бункер? Спорьте, открывайте карты и голосуйте.', en: 'Who gets into the bunker? Argue, reveal your cards and vote.' },
+  { id: 'bunker', name: { ru: 'Бункер: Ковчег', uk: 'Бункер: Ковчег', pl: 'Bunker: Ark – gra imprezowa', en: 'Bunker: Ark – Party Game', de: 'Bunker: Ark – Partyspiel' },
+    text: { ru: 'Кто попадёт в бункер? Спорьте, открывайте карты и голосуйте.', uk: 'Хто потрапить до бункера? Сперечайтеся, відкривайте карти й голосуйте.', pl: 'Kto trafi do bunkra? Kłóćcie się, odkrywajcie karty i głosujcie.', en: 'Who gets into the bunker? Argue, reveal your cards and vote.' },
     ios: 'https://apps.apple.com/app/id6801599101', android: 'https://play.google.com/store/apps/details?id=com.matkavt.shelter' },
   { id: 'otsek', name: { ru: 'Отсек', en: 'Otsek' },
-    text: { ru: 'Новая игра: экипаж и диверсант в отсеке. Онлайн-стол в браузере и версия для печати.', en: 'A new game: a crew and a saboteur in a sealed compartment. Play in the browser or print it.' },
+    text: { uk: 'Нова гра: екіпаж і диверсант у відсіку. Онлайн-стіл у браузері та версія для друку.', pl: 'Nowa gra: załoga i sabotażysta w zamkniętym przedziale. Graj w przeglądarce albo wydrukuj.', ru: 'Новая игра: экипаж и диверсант в отсеке. Онлайн-стол в браузере и версия для печати.', en: 'A new game: a crew and a saboteur in a sealed compartment. Play in the browser or print it.' },
     web: 'https://matkavt.github.io/otsek/play/', print: 'https://matkavt.github.io/otsek/' },
 ];
-const STORE = { ios: 'App Store', android: 'Google Play', web: { ru: 'Играть в браузере', en: 'Play in browser' }, print: { ru: 'Распечатать', en: 'Print & play' } };
+const STORE = { ios: 'App Store', android: 'Google Play', web: { ru: 'Играть в браузере', uk: 'Грати в браузері', pl: 'Graj w przeglądarce', en: 'Play in browser' }, print: { ru: 'Распечатать', uk: 'Роздрукувати', pl: 'Wydrukuj', en: 'Print & play' } };
 
 const pick = (obj, lang) => obj[lang] ?? obj.en ?? obj.ru;
 let lang = 'en', game = 'all';
@@ -240,7 +296,13 @@ function render() {
 
   const box = document.getElementById('results');
   box.textContent = '';
-  const list = C.filter((c) => c.lang === lang && (game === 'all' || c.games.includes(game)));
+  let list = C.filter((c) => c.lang === lang && (game === 'all' || c.games.includes(game)));
+  // По игре пусто, а на языке что-то есть — показываем всё на этом языке.
+  if (!list.length && game !== 'all' && C.some((c) => c.lang === lang)) {
+    const d = document.createElement('div'); d.className = 'empty'; d.textContent = u.other;
+    box.appendChild(d);
+    list = C.filter((c) => c.lang === lang);
+  }
   if (!list.length) {
     const d = document.createElement('div'); d.className = 'empty';
     d.append(u.empty + ' ');

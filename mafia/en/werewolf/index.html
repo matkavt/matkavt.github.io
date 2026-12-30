@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Play Werewolf: Rules, Roles and a Night Step by Step</title>
+<meta name="description" content="How to play Werewolf with 6 to 20 people: roles, setup by player count, a night step by step, the day vote and how each side wins. One phone can run the game.">
+<link rel="canonical" href="https://matkavt.github.io/mafia/en/werewolf/">
+<link rel="alternate" hreflang="en" href="https://matkavt.github.io/mafia/en/werewolf/">
+<link rel="alternate" hreflang="x-default" href="https://matkavt.github.io/mafia/en/werewolf/">
+<meta property="og:title" content="How to Play Werewolf: Rules, Roles and a Night Step by Step">
+<meta property="og:description" content="How to play Werewolf with 6 to 20 people: roles, setup by player count, a night step by step, the day vote and how each side wins. One phone can run the game.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://matkavt.github.io/mafia/en/werewolf/">
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem;
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #0f1012; color: #f2f1ee;
+  }
+  h1 { font-size: 1.9rem; margin-bottom: .2rem; line-height: 1.25; }
+  h2 { font-size: 1.1rem; margin-top: 2rem; color: #c8202e; }
+  h3 { font-size: 1rem; margin: 1.3rem 0 .2rem; }
+  p.lead { color: #8b9098; margin-top: 0; }
+  a { color: #e0323f; }
+  dt { font-weight: 600; margin-top: 1.1rem; }
+  dd { margin: .2rem 0 0; }
+  hr { border: 0; border-top: 1px solid #2e3238; margin: 2.5rem 0; }
+  nav { font-size: .9rem; color: #8b9098; margin-bottom: 2rem; }
+  nav a { margin-right: .9rem; white-space: nowrap; }
+  .answer { font-size: 1.05rem; }
+  .stores { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.2rem 0; }
+  .stores a {
+    display: inline-block; padding: .65rem 1.1rem; border-radius: .6rem;
+    background: #c8202e; color: #fff; text-decoration: none; font-weight: 600;
+  }
+  .role { margin: .9rem 0 0; }
+  .role b { color: #f2f1ee; }
+  .tag { color: #8b9098; font-size: .9rem; }
+  footer { margin-top: 3rem; font-size: .9rem; color: #8b9098; }
+  @media (prefers-color-scheme: light) {
+    body { background: #fff; color: #1b1c1e; }
+    p.lead, nav, .tag, footer { color: #5d6269; }
+    hr { border-top-color: #d9dbde; }
+    .role b { color: #1b1c1e; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many players do you need for Werewolf?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the app, from 6 to 20. With 6 to 8 players there is one werewolf, with 9 to 11 two, with 12 to 15 three and with 16 to 20 four."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you need a moderator to play Werewolf?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The classic game has one person who knows every role and runs the night. In the app the phone does that job, so everyone plays. If you play without it, use the narrator script."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the seer do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each night the seer learns about one player of their choice: werewolf or not. They have to share what they know by day without getting eliminated."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the protector do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each night the protector guards one player, themselves included, but not the same player two nights in a row."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When do the werewolves win?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When they are as many as the other players, or more. The village wins when no werewolves remain."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you need internet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not for a game on one phone. The narrator voice works offline too. Internet is needed only to hand out roles through a room link on everyone’s own phones."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav><a href="../../">Mafia: host in your phone</a><a href="../rules/">How to play without a moderator</a><a href="../roles/">Roles</a><a href="../werewolf/">How to play Werewolf</a><a href="../narrator-script/">Narrator script</a><a href="../imposter/">Imposter word game</a><a href="../app/">The app</a></nav>
+
+<h1>How to play Werewolf</h1>
+<p class="lead answer">Werewolf is a hidden-role party game. A few players are secretly werewolves who remove one villager each night; everyone else, including a seer, a protector and a hunter, has to find the wolves by talking and voting by day. The village wins when no werewolves remain; the werewolves win when they are as many as everyone else.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id6813280622?pt=118685303&amp;ct=site_werewolf&amp;mt=8">Download on the App Store</a><a href="https://play.google.com/store/apps/details?id=com.matkavt.mafia&amp;referrer=utm_source%3Dsite_werewolf">Get it on Google Play</a></p>
+
+
+<h2>What you need</h2>
+<ul>
+  <li>6 to 20 people at the same table. Werewolf is played in person, and it works best when you can watch each other’s faces.</li>
+  <li>One phone with the app, sound on. It deals the roles, narrates each night and counts the votes, so nobody has to sit out as moderator.</li>
+  <li>No cards, no blindfolds, no turning off the lights.</li>
+</ul>
+<p>Without the app you need role cards or folded slips of paper and one person who knows every role and runs the game; the <a href="../narrator-script/">narrator script</a> gives that person the words.</p>
+
+<h2>Setup by number of players</h2>
+<p>In the app’s basic Werewolf deck every table gets a seer, a protector and a hunter. The number of werewolves grows with the table, and everyone else is a villager:</p>
+<ul>
+  <li><b>6–8 players:</b> 1 werewolf</li>
+  <li><b>9–11 players:</b> 2 werewolves</li>
+  <li><b>12–15 players:</b> 3 werewolves</li>
+  <li><b>16–20 players:</b> 4 werewolves</li>
+</ul>
+<p>Example: ten players are 2 werewolves, the seer, the protector, the hunter and 5 villagers. The host can change the number of werewolves before the game starts.</p>
+
+<h2>The roles</h2>
+<p class="role"><b>Villager</b> — no night move. Their weapon is talking and voting by day.</p>
+<p class="role"><b>Werewolf</b> — the wolves know each other. At night the pack picks a victim together.</p>
+<p class="role"><b>Seer</b> — each night learns about one player: werewolf or not.</p>
+<p class="role"><b>Protector</b> — each night protects one player, themselves included. Never the same player two nights in a row.</p>
+<p class="role"><b>Hunter</b> — when they leave the game, by night or by day, they may take one player with them, or decline.</p>
+<p>More roles, such as the witch and Cupid, come in the France deck; see <a href="../roles/#werewolf">Werewolf roles</a>.</p>
+
+<h2>A night, step by step</h2>
+<ol>
+  <li><b>Deal.</b> The phone goes around the table. Each player looks at their card alone and passes it on.</li>
+  <li><b>The village falls asleep.</b> The narrator says so out loud, and the phone starts going around again.</li>
+  <li><b>Everyone takes a turn.</b> Werewolves pick a victim, the seer checks someone, the protector guards someone. Villagers also get the phone and tap through a task that does nothing, so every turn looks the same from outside and nobody needs to close their eyes.</li>
+  <li><b>First night.</b> In the basic deck the werewolves do not attack on night one, but the seer still checks someone.</li>
+</ol>
+
+<h2>The day and the vote</h2>
+<ol>
+  <li><b>Morning.</b> The narrator announces who left the game overnight, or that nobody did. In this deck the eliminated player’s card is shown, which the host can switch off.</li>
+  <li><b>Final words.</b> A player who leaves may speak for one minute.</li>
+  <li><b>Discussion.</b> The app’s default is three minutes, adjustable from one to five. Say what you saw, defend yourself, accuse others. Werewolves pretend to be villagers.</li>
+  <li><b>Suspects.</b> Name who you suspect.</li>
+  <li><b>Vote.</b> Raise one hand each. Whoever gets the most hands leaves the game.</li>
+  <li><b>Ties.</b> Revote between the tied players only. A second tie: the table decides whether all of them leave or nobody does, by simple majority; an even split means nobody.</li>
+</ol>
+<p>Then night falls again. If the hunter is voted out, they choose their shot before the next night.</p>
+
+<h2>Who wins</h2>
+<ul>
+  <li><b>The village</b> wins when no werewolves remain.</li>
+  <li><b>The werewolves</b> win when they are as many as the other players, or more.</li>
+</ul>
+<p>Some groups also play with eyes closed and a human moderator; see the <a href="../narrator-script/">narrator script</a>. The app’s other Werewolf decks (France, Italy, Japan) change some rules, for example in the France deck the werewolves win only by eliminating everyone else.</p>
+<p>New to the genre? <a href="../rules/">How to play Mafia without a moderator</a> covers the same flow with a different costume.</p>
+
+
+<h2>FAQ</h2>
+<dl>
+  <dt>How many players do you need for Werewolf?</dt>
+  <dd>In the app, from 6 to 20. With 6 to 8 players there is one werewolf, with 9 to 11 two, with 12 to 15 three and with 16 to 20 four.</dd>
+
+  <dt>Do you need a moderator to play Werewolf?</dt>
+  <dd>The classic game has one person who knows every role and runs the night. In the app the phone does that job, so everyone plays. If you play without it, use the narrator script.</dd>
+
+  <dt>What does the seer do?</dt>
+  <dd>Each night the seer learns about one player of their choice: werewolf or not. They have to share what they know by day without getting eliminated.</dd>
+
+  <dt>What does the protector do?</dt>
+  <dd>Each night the protector guards one player, themselves included, but not the same player two nights in a row.</dd>
+
+  <dt>When do the werewolves win?</dt>
+  <dd>When they are as many as the other players, or more. The village wins when no werewolves remain.</dd>
+
+  <dt>Do you need internet?</dt>
+  <dd>Not for a game on one phone. The narrator voice works offline too. Internet is needed only to hand out roles through a room link on everyone’s own phones.</dd>
+</dl>
+
+<h2>Get the app</h2>
+<p class="stores"><a href="https://apps.apple.com/app/id6813280622?pt=118685303&amp;ct=site_werewolf&amp;mt=8">Download on the App Store</a><a href="https://play.google.com/store/apps/details?id=com.matkavt.mafia&amp;referrer=utm_source%3Dsite_werewolf">Get it on Google Play</a></p>
+
+<footer>
+<p><a href="../../">Support</a> · <a href="../../privacy.html">Privacy policy</a></p>
+</footer>
+
+</body>
+</html>
